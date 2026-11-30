@@ -3,6 +3,11 @@
   "extends": ["github>Hiro5409/renovate-config", "group:vitePlus"],
   "packageRules": [
     {
+      "description": "Vite+ versions its core after Vite, so a Vite+ minor release can raise the core a major; keep both in one PR.",
+      "extends": ["packages:vitePlus"],
+      "separateMajorMinor": false
+    },
+    {
       "description": "Keep the TypeScript 7-compatible OpenAPI generator packages on their shared prerelease channel.",
       "matchPackageNames": ["@hey-api/openapi-ts", "@hey-api/shared"],
       "groupName": "Hey API",
@@ -13,7 +18,6 @@
     {
       "description": "Review compatibility override updates separately from Vite+.",
       "matchDepTypes": ["pnpm-workspace.overrides"],
-      "matchPackageNames": ["!@voidzero-dev/vite-plus-core"],
       "groupName": null,
       "dependencyDashboardApproval": true
     },
