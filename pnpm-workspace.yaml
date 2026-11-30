@@ -3,11 +3,7 @@ minimumReleaseAge: 1440
 overrides:
   # GHSA-r3ph-w7gj-g6xm: the OpenAPI generator resolves a js-yaml release older than the fix.
   js-yaml: 5.5.0
-  vite: npm:@voidzero-dev/vite-plus-core@1.5.0
-  # Keep test mocks and assertions on the Vitest copy bundled with Vite+.
-  vitest: 5.0.5
-
-# The Vite-compatible alias reports the Vite+ release version, not Vite's major.
-peerDependencyRules:
-  allowedVersions:
-    vite: "1.4.0"
+  vite@*: "catalog:"
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
