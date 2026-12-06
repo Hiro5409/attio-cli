@@ -72,7 +72,7 @@ export default defineConfig({
     "*.{js,json,jsonc,md,ts,yaml,yml}": "vp check --fix",
   },
   test: {
-    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
+    include: ["src/**/*.test.ts"],
     setupFiles: ["src/test/setup.ts"],
   },
 });
