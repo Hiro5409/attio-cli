@@ -15,16 +15,12 @@
       "description": "Objects are the core data models inside of Attio. They contain standard objects, such as [people](/rest-api/endpoint-reference/standard-objects/people/list-person-records), [companies](/rest-api/endpoint-reference/standard-objects/companies/list-company-records) or [deals](/docs/standard-objects-deals), and custom objects that are specific to your use-case. See our [objects and lists guide](/docs/objects-and-lists) for more information."
     },
     {
-      "name": "Object views",
-      "description": "Object views are saved table or board layouts for an object."
-    },
-    {
       "name": "Activities",
       "description": "Activities model event-based data that can be logged against a record, for example a phone call. Each activity extends a schema, which supplies the attributes that every activity of that kind shares."
     },
     {
-      "name": "List views",
-      "description": "List views are saved table or board layouts for a list."
+      "name": "Views",
+      "description": "Views are saved table or board layouts for an object or a list."
     },
     {
       "name": "Attributes",
@@ -1691,6 +1687,7 @@
                   "KRW",
                   "MYR",
                   "MXN",
+                  "MAD",
                   "NTD",
                   "NZD",
                   "NGN",
@@ -3158,6 +3155,7 @@
                       "KRW",
                       "MYR",
                       "MXN",
+                      "MAD",
                       "NTD",
                       "NZD",
                       "NGN",
@@ -3662,7 +3660,7 @@
             "example": "contains"
           },
           "value": {
-            "description": "The value. Its shape depends on the attribute type, the field and the operator:\n\n| Attribute type | Field | Operators | Value |\n| --- | --- | --- | --- |\n| `text` | `value` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `text` | `value` (default) | `empty`, `not_empty` | No value |\n| `number` | `value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number |\n| `number` | `value` (default) | `empty`, `not_empty` | No value |\n| `rating` | `value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number |\n| `rating` | `value` (default) | `empty`, `not_empty` | No value |\n| `checkbox` | `value` (default) | `eq` | `true` or `false` |\n| `select` | `option` (default) | `eq`, `not_eq`, `lt`, `gt` | A select option ID or title |\n| `select` | `option` (default) | `empty`, `not_empty` | No value |\n| `status` | `status` (default) | `eq`, `not_eq` | A status ID or title |\n| `status` | `status` (default) | `entered`, `not_entered` | `{\"status\": <status ID or title>}` with exactly one of `after` or `before`, each an ISO 8601 timestamp or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` |\n| `status` | `status` (default) | `empty`, `not_empty` | No value |\n| `actor-reference` | `referenced_actor_id` (default) | `eq`, `not_eq` | A workspace member ID, or `{\"current_member\": true}` |\n| `actor-reference` | `referenced_actor_id` (default) | `empty`, `not_empty` | No value |\n| `actor-reference` | `referenced_actor_type` | `eq`, `not_eq` | An actor type, such as `workspace-member` or `api-token` |\n| `actor-reference` | `referenced_actor_team_id` | `eq`, `not_eq` | A team ID |\n| `currency` | `currency_value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number |\n| `currency` | `currency_value` (default) | `empty`, `not_empty` | No value |\n| `date` | `value` (default) | `eq`, `not_eq` | A date in the format `YYYY-MM-DD` |\n| `date` | `value` (default) | `lt`, `gt` | A date in the format `YYYY-MM-DD`, or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks or days, e.g. `-P30D` |\n| `date` | `value` (default) | `empty`, `not_empty` | No value |\n| `timestamp` | `value` (default) | `eq`, `not_eq` | An ISO 8601 timestamp |\n| `timestamp` | `value` (default) | `lt`, `gt` | An ISO 8601 timestamp, or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` |\n| `timestamp` | `value` (default) | `empty`, `not_empty` | No value |\n| `record-reference` | `target_record_id` (default) | `eq`, `not_eq` | `{\"target_object\": <object slug or ID>, \"target_record_id\": <record ID>}` |\n| `record-reference` | `target_object` | `eq`, `not_eq` | An object slug or ID |\n| `record-reference` | `target_record_id` (default) | `empty`, `not_empty` | No value |\n| `interaction` | `interacted_at` (default) | `lt`, `gt` | An ISO 8601 timestamp, or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` |\n| `interaction` | `interacted_at` (default) | `empty`, `not_empty` | No value |\n| `interaction` | `owner_member_id` | `eq`, `not_eq` | A workspace member ID, or `{\"current_member\": true}` |\n| `interaction` | `owner_member_id` | `empty`, `not_empty` | No value |\n| `interaction` | `referenced_actor_team_id` | `eq`, `not_eq` | A team ID |\n| `location` | `locality` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `location` | `locality` | `empty`, `not_empty` | No value |\n| `location` | `region` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string |\n| `location` | `region` | `empty`, `not_empty` | No value |\n| `location` | `country_code` | `eq`, `not_eq` | An ISO 3166-1 alpha-2 country code |\n| `location` | `country_code` | `empty`, `not_empty` | No value |\n| `domain` | `domain` (default) | `eq`, `not_eq` | A domain or URL, e.g. `example.com` |\n| `domain` | `domain` (default) | `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `domain` | `domain` (default) | `empty`, `not_empty` | No value |\n| `email-address` | `email_address` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `email-address` | `email_address` (default) | `empty`, `not_empty` | No value |\n| `email-address` | `email_domain` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string |\n| `phone-number` | `phone_number` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `phone-number` | `phone_number` (default) | `empty`, `not_empty` | No value |\n| `phone-number` | `country_code` | `eq`, `not_eq` | An ISO 3166-1 alpha-2 country code |\n| `phone-number` | `country_code` | `empty`, `not_empty` | No value |\n| `personal-name` | `full_name` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `personal-name` | `full_name` (default) | `empty`, `not_empty` | No value |\n| `personal-name` | `first_name` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `personal-name` | `first_name` | `empty`, `not_empty` | No value |\n| `personal-name` | `last_name` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `personal-name` | `last_name` | `empty`, `not_empty` | No value |"
+            "description": "The value. Its shape depends on the attribute type, the field and the operator:\n\n| Attribute type | Field | Operators | Value |\n| --- | --- | --- | --- |\n| `text` | `value` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `text` | `value` (default) | `empty`, `not_empty` | No value |\n| `number` | `value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number |\n| `number` | `value` (default) | `empty`, `not_empty` | No value |\n| `rating` | `value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number |\n| `rating` | `value` (default) | `empty`, `not_empty` | No value |\n| `checkbox` | `value` (default) | `eq` | `true` or `false` |\n| `select` | `option` (default) | `eq`, `not_eq`, `lt`, `gt` | A select option ID or title |\n| `select` | `option` (default) | `empty`, `not_empty` | No value |\n| `status` | `status` (default) | `eq`, `not_eq` | A status ID or title |\n| `status` | `status` (default) | `entered`, `not_entered` | `{\"status\": <status ID or title>}` with exactly one of `after` or `before`, each an ISO 8601 timestamp or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` |\n| `status` | `status` (default) | `empty`, `not_empty` | No value |\n| `actor-reference` | `referenced_actor_id` (default) | `eq`, `not_eq` | A workspace member ID, or `{\"current_member\": true}` |\n| `actor-reference` | `referenced_actor_id` (default) | `empty`, `not_empty` | No value |\n| `actor-reference` | `referenced_actor_type` | `eq`, `not_eq` | An actor type, such as `workspace-member` or `api-token` |\n| `actor-reference` | `referenced_actor_team_id` | `eq`, `not_eq` | A team ID |\n| `currency` | `currency_value` (default) | `eq`, `not_eq`, `lt`, `gt` | A number |\n| `currency` | `currency_value` (default) | `empty`, `not_empty` | No value |\n| `date` | `value` (default) | `eq`, `not_eq` | A date in the format `YYYY-MM-DD` |\n| `date` | `value` (default) | `lt`, `gt` | A date in the format `YYYY-MM-DD`, or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks or days, e.g. `-P30D` |\n| `date` | `value` (default) | `empty`, `not_empty` | No value |\n| `timestamp` | `value` (default) | `eq`, `not_eq` | An ISO 8601 timestamp |\n| `timestamp` | `value` (default) | `lt`, `gt` | An ISO 8601 timestamp, or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` |\n| `timestamp` | `value` (default) | `empty`, `not_empty` | No value |\n| `record-reference` | `target_record_id` (default) | `eq`, `not_eq` | `{\"target_object\": <object slug or ID>, \"target_record_id\": <record ID>}` |\n| `record-reference` | `target_object` | `eq`, `not_eq` | An object slug or ID |\n| `record-reference` | `target_record_id` (default) | `empty`, `not_empty` | No value |\n| `interaction` | `interacted_at` (default) | `lt`, `gt` | An ISO 8601 timestamp, or `{\"relative\": <ISO 8601 duration>}` with one unit of years, months, weeks, days, hours, minutes or seconds, e.g. `-PT12H` |\n| `interaction` | `interacted_at` (default) | `empty`, `not_empty` | No value |\n| `interaction` | `owner_member_id` | `eq`, `not_eq` | A workspace member ID, or `{\"current_member\": true}` |\n| `interaction` | `owner_member_id` | `empty`, `not_empty` | No value |\n| `interaction` | `referenced_actor_team_id` | `eq`, `not_eq` | A team ID |\n| `location` | `locality` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `location` | `locality` | `empty`, `not_empty` | No value |\n| `location` | `region` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string |\n| `location` | `region` | `empty`, `not_empty` | No value |\n| `location` | `postcode` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string |\n| `location` | `postcode` | `empty`, `not_empty` | No value |\n| `location` | `country_code` | `eq`, `not_eq` | An ISO 3166-1 alpha-2 country code |\n| `location` | `country_code` | `empty`, `not_empty` | No value |\n| `domain` | `domain` (default) | `eq`, `not_eq` | A domain or URL, e.g. `example.com` |\n| `domain` | `domain` (default) | `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `domain` | `domain` (default) | `empty`, `not_empty` | No value |\n| `email-address` | `email_address` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `email-address` | `email_address` (default) | `empty`, `not_empty` | No value |\n| `email-address` | `email_domain` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string |\n| `phone-number` | `phone_number` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `phone-number` | `phone_number` (default) | `empty`, `not_empty` | No value |\n| `phone-number` | `country_code` | `eq`, `not_eq` | An ISO 3166-1 alpha-2 country code |\n| `phone-number` | `country_code` | `empty`, `not_empty` | No value |\n| `personal-name` | `full_name` (default) | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `personal-name` | `full_name` (default) | `empty`, `not_empty` | No value |\n| `personal-name` | `first_name` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `personal-name` | `first_name` | `empty`, `not_empty` | No value |\n| `personal-name` | `last_name` | `eq`, `not_eq`, `contains`, `not_contains`, `starts_with`, `ends_with` | A non-empty string |\n| `personal-name` | `last_name` | `empty`, `not_empty` | No value |"
           }
         },
         "required": [
@@ -3776,7 +3774,7 @@
           },
           "field": {
             "type": "string",
-            "description": "The field to sort by. If omitted, the default field of the attribute type is used. A record reference cannot be sorted directly; sort by a path to an attribute of the referenced record.\n\n| Attribute type | Fields |\n| --- | --- |\n| `text` | `value` (default) |\n| `number` | `value` (default) |\n| `checkbox` | `value` (default) |\n| `date` | `value` (default) |\n| `timestamp` | `value` (default) |\n| `rating` | `value` (default) |\n| `currency` | `currency_value` (default) |\n| `select` | `option` (default) |\n| `status` | `status` (default), `active_from` |\n| `personal-name` | `first_name`, `last_name`, `full_name` (default) |\n| `location` | `locality`, `region`, `country_code` |\n| `domain` | `domain` (default) |\n| `email-address` | `email_address` (default) |\n| `phone-number` | `phone_number` (default) |\n| `actor-reference` | `referenced_actor_id` (default) |\n| `interaction` | `interacted_at` (default), `owner_member_id` |",
+            "description": "The field to sort by. If omitted, the default field of the attribute type is used. A record reference cannot be sorted directly; sort by a path to an attribute of the referenced record.\n\n| Attribute type | Fields |\n| --- | --- |\n| `text` | `value` (default) |\n| `number` | `value` (default) |\n| `checkbox` | `value` (default) |\n| `date` | `value` (default) |\n| `timestamp` | `value` (default) |\n| `rating` | `value` (default) |\n| `currency` | `currency_value` (default) |\n| `select` | `option` (default) |\n| `status` | `status` (default), `active_from` |\n| `personal-name` | `full_name` (default), `first_name`, `last_name` |\n| `location` | `locality`, `region`, `country_code` |\n| `domain` | `domain` (default) |\n| `email-address` | `email_address` (default) |\n| `phone-number` | `phone_number` (default) |\n| `actor-reference` | `referenced_actor_id` (default) |\n| `interaction` | `interacted_at` (default), `owner_member_id` |",
             "example": "last_name"
           },
           "direction": {
@@ -3814,6 +3812,24 @@
             "type": "string",
             "description": "The column title. If omitted, the column shows the title of the attribute.",
             "example": "Employer"
+          },
+          "aggregation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "count_empty",
+              "count_not_empty",
+              "percent_empty",
+              "percent_not_empty",
+              "sum",
+              "mean",
+              "max",
+              "min"
+            ],
+            "description": "The calculation that the column footer of a table view shows, on the field that the column shows. Omitted when the column has none. Not allowed on a kanban view, which uses `kanban.aggregation`. In an update, an omitted aggregation keeps the aggregation of a column with the same attribute and field, and `null` removes it. Each field can count and give the percentage of records where it is empty or not empty. `sum`, `mean`, `min` and `max` are only for number, currency and rating attributes.",
+            "example": "sum"
           }
         },
         "required": [
@@ -3823,6 +3839,43 @@
         "example": {
           "attribute": "name",
           "field": "first_name"
+        }
+      },
+      "view-kanban-aggregation": {
+        "type": "object",
+        "properties": {
+          "attribute": {
+            "$ref": "#/components/schemas/view-attribute-path"
+          },
+          "field": {
+            "type": "string",
+            "description": "The field to aggregate. If omitted, the default field of the attribute type is used. Location and interaction attributes need a field.",
+            "example": "currency_value"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "count_empty",
+              "count_not_empty",
+              "percent_empty",
+              "percent_not_empty",
+              "sum",
+              "mean",
+              "max",
+              "min"
+            ],
+            "description": "The calculation. Each field can count and give the percentage of records where it is empty or not empty. `sum`, `mean`, `min` and `max` are only for number, currency and rating attributes.",
+            "example": "sum"
+          }
+        },
+        "required": [
+          "attribute",
+          "type"
+        ],
+        "description": "The calculation that the footer of each column of the board shows. `null` when the board has none.",
+        "example": {
+          "attribute": "deal_value",
+          "type": "sum"
         }
       },
       "object-view-with-definition": {
@@ -3900,10 +3953,40 @@
                         "description": "The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry. `null` when none is set yet."
                       }
                     ]
+                  },
+                  "show_no_status_column": {
+                    "type": "boolean",
+                    "description": "Whether the board shows a column for the records that have no status.",
+                    "example": true
+                  },
+                  "attribute_label_display": {
+                    "type": "string",
+                    "enum": [
+                      "icon",
+                      "text"
+                    ],
+                    "description": "How the cards label the attributes that they show: with the attribute icon or with the attribute title.",
+                    "example": "icon"
+                  },
+                  "aggregation": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/view-kanban-aggregation"
+                      },
+                      {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    ]
                   }
                 },
                 "required": [
-                  "status_attribute"
+                  "status_attribute",
+                  "show_no_status_column",
+                  "attribute_label_display",
+                  "aggregation"
                 ],
                 "description": "The settings of a kanban view. Omitted for table views."
               },
@@ -4032,10 +4115,40 @@
                         "description": "The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry. `null` when none is set yet."
                       }
                     ]
+                  },
+                  "show_no_status_column": {
+                    "type": "boolean",
+                    "description": "Whether the board shows a column for the records that have no status.",
+                    "example": true
+                  },
+                  "attribute_label_display": {
+                    "type": "string",
+                    "enum": [
+                      "icon",
+                      "text"
+                    ],
+                    "description": "How the cards label the attributes that they show: with the attribute icon or with the attribute title.",
+                    "example": "icon"
+                  },
+                  "aggregation": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/view-kanban-aggregation"
+                      },
+                      {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    ]
                   }
                 },
                 "required": [
-                  "status_attribute"
+                  "status_attribute",
+                  "show_no_status_column",
+                  "attribute_label_display",
+                  "aggregation"
                 ],
                 "description": "The settings of a kanban view. Omitted for table views."
               },
@@ -5645,8 +5758,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -5722,8 +5834,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -5763,8 +5874,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -5804,8 +5914,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -5845,8 +5954,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -5894,8 +6002,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -5935,8 +6042,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -6019,8 +6125,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -6060,8 +6165,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -6101,8 +6205,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -6142,8 +6245,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -6183,8 +6285,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -6224,8 +6325,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -6265,8 +6365,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -6306,8 +6405,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -6347,8 +6445,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -6361,7 +6458,7 @@
         "summary": "List views for object",
         "description": "Lists saved views for an object. Results are ordered by view ID (`id.view_id` ascending).\n\nRequired scopes: `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
-          "Objects"
+          "Views"
         ],
         "security": [
           {
@@ -6448,8 +6545,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -6489,8 +6585,899 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create an object view",
+        "description": "Creates a view of an object with a filter, sorts, shown attributes and kanban settings. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read-write`, `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read-write",
+              "object_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the object.",
+              "example": "people"
+            },
+            "required": true,
+            "name": "object",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The title of the view.",
+                        "example": "Leads"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "table",
+                          "kanban"
+                        ],
+                        "description": "How the view shows records.",
+                        "example": "table"
+                      },
+                      "filter": {
+                        "description": "The filter of the view. Omitted or `null` to show all records.",
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/view-filter"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "sorts": {
+                        "type": "array",
+                        "description": "The sorts, in order. Omitted for no sorts.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-sort"
+                        },
+                        "maxItems": 5
+                      },
+                      "attributes": {
+                        "type": "array",
+                        "description": "The attributes that the view shows, in display order. Omitted for no attributes, as a new view in the app has.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-attribute"
+                        },
+                        "maxItems": 100
+                      },
+                      "kanban": {
+                        "type": "object",
+                        "description": "The settings of a kanban view. Required for kanban views and not allowed for table views.",
+                        "properties": {
+                          "status_attribute": {
+                            "$ref": "#/components/schemas/view-attribute-path",
+                            "description": "The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry."
+                          },
+                          "show_no_status_column": {
+                            "type": "boolean",
+                            "description": "Whether the board shows a column for the records that have no status. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`."
+                          },
+                          "attribute_label_display": {
+                            "type": "string",
+                            "enum": [
+                              "icon",
+                              "text"
+                            ],
+                            "description": "How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`."
+                          },
+                          "aggregation": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/view-kanban-aggregation"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "status_attribute"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/object-view-with-definition"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        400
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "unknown_attribute"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "No attribute matches \"nickname\" on this object"
+                    },
+                    "path": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "example": [
+                        "data",
+                        "filter",
+                        "attribute"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message",
+                    "path"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "You do not have the necessary permissions to create views of this object."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced object was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/objects/{object}/views/{view_id}": {
+      "get": {
+        "summary": "Get an object view",
+        "description": "Gets a view of an object with its filter, sorts, shown attributes and kanban settings. Attributes, objects, options, statuses and teams are referenced by ID; `metadata` has their titles and slugs.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read`, `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read",
+              "object_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the object.",
+              "example": "people"
+            },
+            "required": true,
+            "name": "object",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "A UUID identifying the view.",
+              "example": "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"
+            },
+            "required": true,
+            "name": "view_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/object-view-with-definition"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced view was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        422
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "view_not_encodable"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The filter of this view cannot be expressed in the view format of the API."
+                    },
+                    "view_part": {
+                      "type": "string",
+                      "enum": [
+                        "filter",
+                        "sorts",
+                        "attributes",
+                        "kanban"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "example": "PARAMETER_VALUE"
+                    },
+                    "stored_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message",
+                    "view_part",
+                    "reason",
+                    "stored_id"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete an object view",
+        "description": "Deletes a view of an object, including an archived view. Records are not changed.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read-write`, `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read-write",
+              "object_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the object.",
+              "example": "people"
+            },
+            "required": true,
+            "name": "object",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "A UUID identifying the view.",
+              "example": "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"
+            },
+            "required": true,
+            "name": "view_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "You do not have the necessary permissions to delete views of this object."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced view was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update an object view",
+        "description": "Updates the title, type, filter, sorts, shown attributes or kanban settings of a view of an object. Each given field replaces that part of the view, and an omitted field stays as it is. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read-write`, `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read-write",
+              "object_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the object.",
+              "example": "people"
+            },
+            "required": true,
+            "name": "object",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "A UUID identifying the view.",
+              "example": "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"
+            },
+            "required": true,
+            "name": "view_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The title of the view.",
+                        "example": "Leads"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "table",
+                          "kanban"
+                        ],
+                        "description": "How the view shows records. A change to `kanban` requires `kanban.status_attribute`. A change to `table` removes the kanban settings.",
+                        "example": "kanban"
+                      },
+                      "filter": {
+                        "description": "The filter of the view, which replaces the current filter. `null` to show all records.",
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/view-filter"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "sorts": {
+                        "type": "array",
+                        "description": "The sorts, in order, which replace the current sorts.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-sort"
+                        },
+                        "maxItems": 5
+                      },
+                      "attributes": {
+                        "type": "array",
+                        "description": "The attributes that the view shows, in display order, which replace the current attributes. A shown attribute with the same attribute and field keeps its column width and display settings, and its aggregation when it omits `aggregation`.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-attribute"
+                        },
+                        "maxItems": 100
+                      },
+                      "kanban": {
+                        "type": "object",
+                        "description": "The kanban settings to change. A change of the type to kanban requires `status_attribute`. Not allowed for table views.",
+                        "properties": {
+                          "status_attribute": {
+                            "$ref": "#/components/schemas/view-attribute-path",
+                            "description": "The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry."
+                          },
+                          "show_no_status_column": {
+                            "type": "boolean",
+                            "description": "Whether the board shows a column for the records that have no status. If omitted, the setting stays as it is."
+                          },
+                          "attribute_label_display": {
+                            "type": "string",
+                            "enum": [
+                              "icon",
+                              "text"
+                            ],
+                            "description": "How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting stays as it is."
+                          },
+                          "aggregation": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/view-kanban-aggregation"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting stays as it is."
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/object-view-with-definition"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        400
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "unknown_attribute"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "No attribute matches \"nickname\" on this object"
+                    },
+                    "path": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "example": [
+                        "data",
+                        "filter",
+                        "attribute"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message",
+                    "path"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "You do not have the necessary permissions to update views of this object."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced view was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
                 }
               }
             }
@@ -6574,8 +7561,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -6584,7 +7570,7 @@
       },
       "post": {
         "summary": "Create an activity",
-        "description": "Creates a new custom activity in your workspace. Your workspace must have the custom activities billing feature enabled. Public apps may instead create activities with the integration activities billing feature.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `activity_configuration:read-write`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Creates a new custom activity in your workspace. Your workspace must have the custom activities billing feature enabled (unless the request comes from an app: apps may always create activities)\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `activity_configuration:read-write`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Activities"
         ],
@@ -6668,8 +7654,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -6719,8 +7704,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -6760,8 +7744,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -6814,8 +7797,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -6855,8 +7837,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -6945,8 +7926,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -6986,8 +7966,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -7027,8 +8006,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -7068,8 +8046,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -7109,8 +8086,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -7155,8 +8131,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -7196,8 +8171,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -7237,8 +8211,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -7278,8 +8251,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -7373,8 +8345,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -7635,6 +8606,7 @@
                                   "KRW",
                                   "MYR",
                                   "MXN",
+                                  "MAD",
                                   "NTD",
                                   "NZD",
                                   "NGN",
@@ -7734,8 +8706,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -7775,8 +8746,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -7816,8 +8786,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -7857,8 +8826,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -7898,8 +8866,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -7970,8 +8937,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -8011,8 +8977,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -8220,6 +9185,7 @@
                                   "KRW",
                                   "MYR",
                                   "MXN",
+                                  "MAD",
                                   "NTD",
                                   "NZD",
                                   "NGN",
@@ -8315,8 +9281,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -8356,8 +9321,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -8397,8 +9361,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -8438,8 +9401,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -8523,8 +9485,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -8564,8 +9525,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -8663,8 +9623,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -8704,8 +9663,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -8745,8 +9703,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -8786,8 +9743,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -8827,8 +9783,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -8940,8 +9895,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -8981,8 +9935,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -9022,8 +9975,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -9063,8 +10015,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -9104,8 +10055,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -9189,8 +10139,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -9230,8 +10179,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -9343,8 +10291,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -9384,8 +10331,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -9425,8 +10371,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -9466,8 +10411,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -9507,8 +10451,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -9634,8 +10577,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -9675,8 +10617,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -9716,8 +10657,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -9757,8 +10697,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -9798,8 +10737,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -10275,6 +11213,7 @@
                                           "KRW",
                                           "MYR",
                                           "MXN",
+                                          "MAD",
                                           "NTD",
                                           "NZD",
                                           "NGN",
@@ -11955,8 +12894,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -11996,8 +12934,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -12037,8 +12974,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -12440,6 +13376,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -14119,8 +15056,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -14194,8 +15130,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -14235,8 +15170,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -14276,8 +15210,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -14333,8 +15266,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -14745,6 +15677,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -16424,8 +17357,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -16505,8 +17437,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -16546,8 +17477,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -16587,8 +17517,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -16644,8 +17573,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -16977,6 +17905,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -18656,8 +19585,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -18707,8 +19635,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -19119,6 +20046,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -20798,8 +21726,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -20885,8 +21812,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -20926,8 +21852,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -20967,8 +21892,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -21024,8 +21948,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -21436,6 +22359,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -23115,8 +24039,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -23202,8 +24125,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -23243,8 +24165,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -23284,8 +24205,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -23341,8 +24261,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -23393,8 +24312,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -23434,8 +24352,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -23475,8 +24392,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -23578,8 +24494,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -23608,8 +24523,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Accepted. The merge has been committed but is still being applied, so the merged record is not yet readable."
+                  ]
                 }
               }
             }
@@ -23649,8 +24563,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -23690,8 +24603,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -23741,8 +24653,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -24071,6 +24982,7 @@
                                   "KRW",
                                   "MYR",
                                   "MXN",
+                                  "MAD",
                                   "NTD",
                                   "NZD",
                                   "NGN",
@@ -25740,8 +26652,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -25781,8 +26692,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -25822,8 +26732,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -26222,6 +27131,7 @@
                                   "KRW",
                                   "MYR",
                                   "MXN",
+                                  "MAD",
                                   "NTD",
                                   "NZD",
                                   "NGN",
@@ -27891,8 +28801,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -27941,8 +28850,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -27982,8 +28890,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -28024,8 +28931,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -28139,8 +29045,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -28495,8 +29400,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -28536,8 +29440,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -28993,6 +29896,7 @@
                                           "KRW",
                                           "MYR",
                                           "MXN",
+                                          "MAD",
                                           "NTD",
                                           "NZD",
                                           "NGN",
@@ -30672,8 +31576,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -30713,8 +31616,47 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "billing_error"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Activities are not supported on your plan. Please upgrade or contact sales to gain access."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
                 }
               }
             }
@@ -30754,8 +31696,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -31152,6 +32093,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -32830,8 +33772,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -32905,8 +33846,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -32931,19 +33871,9 @@
                       ]
                     },
                     "code": {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "enum": [
-                            "unauthorized"
-                          ]
-                        },
-                        {
-                          "type": "string",
-                          "enum": [
-                            "billing_error"
-                          ]
-                        }
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
                       ]
                     },
                     "message": {
@@ -32956,8 +33886,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -32997,8 +33926,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -33054,8 +33982,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -33461,6 +34388,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -35139,8 +36067,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -35220,8 +36147,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -35246,19 +36172,9 @@
                       ]
                     },
                     "code": {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "enum": [
-                            "unauthorized"
-                          ]
-                        },
-                        {
-                          "type": "string",
-                          "enum": [
-                            "billing_error"
-                          ]
-                        }
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
                       ]
                     },
                     "message": {
@@ -35271,8 +36187,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -35312,8 +36227,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -35369,8 +36283,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -35703,6 +36616,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -37381,8 +38295,47 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "billing_error"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Activities are not supported on your plan. Please upgrade or contact sales to gain access."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
                 }
               }
             }
@@ -37422,8 +38375,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -37830,6 +38782,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -39508,8 +40461,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -39589,8 +40541,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -39630,8 +40581,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -39671,8 +40621,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -39728,8 +40677,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -40136,6 +41084,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -41814,8 +42763,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -41895,8 +42843,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -41936,8 +42883,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -41977,8 +42923,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -42034,8 +42979,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -42093,8 +43037,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -42134,8 +43077,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -42175,8 +43117,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -42187,16 +43128,13 @@
     "/v2/sql": {
       "post": {
         "summary": "Query SQL",
-        "description": "Query records and lists with SQL. Your workspace must be on the Enterprise plan in order to access this endpoint.\n\nThis endpoint is rate limited to 2 requests per second.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `record_permission:read`, `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Query records and lists with SQL. Your workspace must be on the Ultra plan in order to access this endpoint.\n\nTo query records, you will need the `object_configuration:read` and `record_permission:read` scopes.\n\nTo query list entries, you will need the `list_configuration:read` and `list_entry:read` scopes.\n\nTo query activities, you will need the `activity_configuration:read` and `activity_record:read` scopes.\n\nTo query workspace members, you will need the `user_management:read` scope.\n\nThis endpoint is rate limited to 2 requests per second.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "SQL"
         ],
         "security": [
           {
-            "oauth2": [
-              "record_permission:read",
-              "object_configuration:read"
-            ]
+            "oauth2": []
           }
         ],
         "x-mint": {
@@ -42552,8 +43490,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -42593,8 +43530,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -42633,8 +43569,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -42752,8 +43687,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -42793,8 +43727,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -42834,8 +43767,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -42875,8 +43807,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -42916,8 +43847,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -42965,8 +43895,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -43006,8 +43935,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -43125,8 +44053,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -43166,8 +44093,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -43207,8 +44133,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -43221,7 +44146,7 @@
         "summary": "List views for list",
         "description": "Lists saved views for a list. Results are ordered by view ID (`id.view_id` ascending).\n\nRequired scopes: `list_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
-          "Lists"
+          "Views"
         ],
         "security": [
           {
@@ -43308,8 +44233,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -43349,8 +44273,899 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a list view",
+        "description": "Creates a view of a list with a filter, sorts, shown attributes and kanban settings. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read-write`, `list_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read-write",
+              "list_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the list.",
+              "example": "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"
+            },
+            "required": true,
+            "name": "list",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The title of the view.",
+                        "example": "Leads"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "table",
+                          "kanban"
+                        ],
+                        "description": "How the view shows records.",
+                        "example": "table"
+                      },
+                      "filter": {
+                        "description": "The filter of the view. Omitted or `null` to show all records.",
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/view-filter"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "sorts": {
+                        "type": "array",
+                        "description": "The sorts, in order. Omitted for no sorts.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-sort"
+                        },
+                        "maxItems": 5
+                      },
+                      "attributes": {
+                        "type": "array",
+                        "description": "The attributes that the view shows, in display order. Omitted for no attributes, as a new view in the app has.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-attribute"
+                        },
+                        "maxItems": 100
+                      },
+                      "kanban": {
+                        "type": "object",
+                        "description": "The settings of a kanban view. Required for kanban views and not allowed for table views.",
+                        "properties": {
+                          "status_attribute": {
+                            "$ref": "#/components/schemas/view-attribute-path",
+                            "description": "The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry."
+                          },
+                          "show_no_status_column": {
+                            "type": "boolean",
+                            "description": "Whether the board shows a column for the records that have no status. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`."
+                          },
+                          "attribute_label_display": {
+                            "type": "string",
+                            "enum": [
+                              "icon",
+                              "text"
+                            ],
+                            "description": "How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`."
+                          },
+                          "aggregation": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/view-kanban-aggregation"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "status_attribute"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/list-view-with-definition"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        400
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "unknown_attribute"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "No attribute matches \"nickname\" on this object"
+                    },
+                    "path": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "example": [
+                        "data",
+                        "filter",
+                        "attribute"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message",
+                    "path"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "You do not have the necessary permissions to create views of this list."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced list was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/lists/{list}/views/{view_id}": {
+      "get": {
+        "summary": "Get a list view",
+        "description": "Gets a view of a list with its filter, sorts, shown attributes and kanban settings. Attributes, objects, options, statuses and teams are referenced by ID; `metadata` has their titles and slugs.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read`, `list_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read",
+              "list_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the list.",
+              "example": "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"
+            },
+            "required": true,
+            "name": "list",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "A UUID identifying the view.",
+              "example": "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"
+            },
+            "required": true,
+            "name": "view_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/list-view-with-definition"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced view was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        422
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "view_not_encodable"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The filter of this view cannot be expressed in the view format of the API."
+                    },
+                    "view_part": {
+                      "type": "string",
+                      "enum": [
+                        "filter",
+                        "sorts",
+                        "attributes",
+                        "kanban"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "example": "PARAMETER_VALUE"
+                    },
+                    "stored_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message",
+                    "view_part",
+                    "reason",
+                    "stored_id"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a list view",
+        "description": "Deletes a view of a list, including an archived view. Entries are not changed.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read-write`, `list_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read-write",
+              "list_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the list.",
+              "example": "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"
+            },
+            "required": true,
+            "name": "list",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "A UUID identifying the view.",
+              "example": "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"
+            },
+            "required": true,
+            "name": "view_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "You do not have the necessary permissions to delete views of this list."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced view was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a list view",
+        "description": "Updates the title, type, filter, sorts, shown attributes or kanban settings of a view of a list. Each given field replaces that part of the view, and an omitted field stays as it is. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `view:read-write`, `list_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "tags": [
+          "Views"
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "view:read-write",
+              "list_configuration:read"
+            ]
+          }
+        ],
+        "x-mint": {
+          "metadata": {
+            "tag": "BETA"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A UUID or slug to identify the list.",
+              "example": "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"
+            },
+            "required": true,
+            "name": "list",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "A UUID identifying the view.",
+              "example": "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"
+            },
+            "required": true,
+            "name": "view_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The title of the view.",
+                        "example": "Leads"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "table",
+                          "kanban"
+                        ],
+                        "description": "How the view shows records. A change to `kanban` requires `kanban.status_attribute`. A change to `table` removes the kanban settings.",
+                        "example": "kanban"
+                      },
+                      "filter": {
+                        "description": "The filter of the view, which replaces the current filter. `null` to show all records.",
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/view-filter"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "sorts": {
+                        "type": "array",
+                        "description": "The sorts, in order, which replace the current sorts.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-sort"
+                        },
+                        "maxItems": 5
+                      },
+                      "attributes": {
+                        "type": "array",
+                        "description": "The attributes that the view shows, in display order, which replace the current attributes. A shown attribute with the same attribute and field keeps its column width and display settings, and its aggregation when it omits `aggregation`.",
+                        "items": {
+                          "$ref": "#/components/schemas/view-attribute"
+                        },
+                        "maxItems": 100
+                      },
+                      "kanban": {
+                        "type": "object",
+                        "description": "The kanban settings to change. A change of the type to kanban requires `status_attribute`. Not allowed for table views.",
+                        "properties": {
+                          "status_attribute": {
+                            "$ref": "#/components/schemas/view-attribute-path",
+                            "description": "The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry."
+                          },
+                          "show_no_status_column": {
+                            "type": "boolean",
+                            "description": "Whether the board shows a column for the records that have no status. If omitted, the setting stays as it is."
+                          },
+                          "attribute_label_display": {
+                            "type": "string",
+                            "enum": [
+                              "icon",
+                              "text"
+                            ],
+                            "description": "How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting stays as it is."
+                          },
+                          "aggregation": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/view-kanban-aggregation"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting stays as it is."
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/list-view-with-definition"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        400
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "unknown_attribute"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "No attribute matches \"nickname\" on this object"
+                    },
+                    "path": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "example": [
+                        "data",
+                        "filter",
+                        "attribute"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message",
+                    "path"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "auth_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "unauthorized"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "You do not have the necessary permissions to update views of this list."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "invalid_request_error"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "The referenced view was not found."
+                    }
+                  },
+                  "required": [
+                    "status_code",
+                    "type",
+                    "code",
+                    "message"
+                  ]
                 }
               }
             }
@@ -43831,6 +45646,7 @@
                                           "KRW",
                                           "MYR",
                                           "MXN",
+                                          "MAD",
                                           "NTD",
                                           "NZD",
                                           "NGN",
@@ -45562,8 +47378,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -45603,8 +47418,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -45980,6 +47794,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -47710,8 +49525,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -47761,8 +49575,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -47802,8 +49615,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -47843,8 +49655,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -48218,6 +50029,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -49948,8 +51760,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -50005,8 +51816,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -50046,8 +51856,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -50087,8 +51896,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -50425,6 +52233,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -52155,8 +53964,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -52196,8 +54004,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -52569,6 +54376,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -54299,8 +56107,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -54356,8 +56163,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -54397,8 +56203,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -54438,8 +56243,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -54811,6 +56615,7 @@
                                         "KRW",
                                         "MYR",
                                         "MXN",
+                                        "MAD",
                                         "NTD",
                                         "NZD",
                                         "NGN",
@@ -56541,8 +58346,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -56598,8 +58402,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -56639,8 +58442,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -56680,8 +58482,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -56732,8 +58533,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -56773,8 +58573,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -56814,8 +58613,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -57144,6 +58942,7 @@
                                   "KRW",
                                   "MYR",
                                   "MXN",
+                                  "MAD",
                                   "NTD",
                                   "NZD",
                                   "NGN",
@@ -58813,8 +60612,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -58854,8 +60652,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -59254,6 +61051,7 @@
                                   "KRW",
                                   "MYR",
                                   "MXN",
+                                  "MAD",
                                   "NTD",
                                   "NZD",
                                   "NGN",
@@ -60923,8 +62721,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -60972,8 +62769,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -61013,8 +62809,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -61055,8 +62850,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -61095,8 +62889,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -61145,8 +62938,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -61186,8 +62978,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -61271,8 +63062,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -61312,8 +63102,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -61420,8 +63209,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -61461,8 +63249,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -61501,8 +63288,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Content Too Large"
+                  ]
                 }
               }
             }
@@ -61553,8 +63339,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -61594,8 +63379,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -61684,8 +63468,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -61725,8 +63508,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -61765,8 +63547,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Content Too Large"
+                  ]
                 }
               }
             }
@@ -61806,8 +63587,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -61847,8 +63627,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -61975,8 +63754,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -62499,8 +64277,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -62550,8 +64327,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -62591,8 +64367,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -62644,8 +64419,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -62685,8 +64459,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -63202,8 +64975,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -63253,8 +65025,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -63294,8 +65065,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -63335,8 +65105,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -63376,8 +65145,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -63480,8 +65248,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -63579,8 +65346,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -63620,8 +65386,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -63880,8 +65645,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -63921,8 +65685,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -63971,8 +65734,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -64012,8 +65774,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -64053,8 +65814,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -64094,8 +65854,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -64135,8 +65894,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -64296,8 +66054,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -64394,8 +66151,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -64435,8 +66191,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -64556,8 +66311,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -64597,8 +66351,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -64638,8 +66391,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -64796,8 +66548,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -64837,8 +66588,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -64888,8 +66638,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -64929,8 +66678,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -64976,8 +66724,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -65017,8 +66764,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -65058,8 +66804,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -65099,8 +66844,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -65262,8 +67006,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -65513,8 +67256,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -65554,8 +67296,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -65610,8 +67351,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -65651,8 +67391,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -65753,8 +67492,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -65804,8 +67542,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -65845,8 +67582,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -65947,8 +67683,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -65998,8 +67733,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -66039,8 +67773,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -66085,8 +67818,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -66126,8 +67858,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -66167,8 +67898,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -66346,8 +68076,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -66565,8 +68294,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -66606,8 +68334,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -66656,8 +68383,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -66697,8 +68423,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -66947,8 +68672,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -66988,8 +68712,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -67046,8 +68769,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -67087,8 +68809,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Call recording not found"
+                  ]
                 }
               }
             }
@@ -67361,8 +69082,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -67515,8 +69235,7 @@
                   "required": [
                     "data",
                     "pagination"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -67744,8 +69463,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -67829,8 +69547,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Created"
+                  ]
                 }
               }
             }
@@ -67879,8 +69596,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Forbidden"
+                  ]
                 }
               }
             }
@@ -67967,8 +69683,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -68008,8 +69723,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -68056,8 +69770,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -68097,8 +69810,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -68145,8 +69857,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Redirect"
+                  "properties": {}
                 }
               }
             }
@@ -68448,8 +70159,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -68950,8 +70660,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -68991,8 +70700,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Bad Request"
+                  ]
                 }
               }
             }
@@ -69032,8 +70740,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -69323,8 +71030,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -69364,8 +71070,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -69869,8 +71574,7 @@
                   },
                   "required": [
                     "data"
-                  ],
-                  "description": "Success"
+                  ]
                 }
               }
             }
@@ -69910,8 +71614,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }
@@ -69951,8 +71654,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Conflict"
+                  ]
                 }
               }
             }
@@ -69992,8 +71694,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {},
-                  "description": "Success"
+                  "properties": {}
                 }
               }
             }
@@ -70033,8 +71734,7 @@
                     "type",
                     "code",
                     "message"
-                  ],
-                  "description": "Not Found"
+                  ]
                 }
               }
             }

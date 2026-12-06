@@ -25,6 +25,9 @@ import type {
   DeleteV2ListsByListEntriesByEntryIdData,
   DeleteV2ListsByListEntriesByEntryIdErrors,
   DeleteV2ListsByListEntriesByEntryIdResponses,
+  DeleteV2ListsByListViewsByViewIdData,
+  DeleteV2ListsByListViewsByViewIdErrors,
+  DeleteV2ListsByListViewsByViewIdResponses,
   DeleteV2MeetingsByMeetingIdCallRecordingsByCallRecordingIdData,
   DeleteV2MeetingsByMeetingIdCallRecordingsByCallRecordingIdErrors,
   DeleteV2MeetingsByMeetingIdCallRecordingsByCallRecordingIdResponses,
@@ -40,6 +43,9 @@ import type {
   DeleteV2ObjectsByObjectRecordsByRecordIdErrors,
   DeleteV2ObjectsByObjectRecordsByRecordIdResponses,
   DeleteV2ObjectsByObjectResponses,
+  DeleteV2ObjectsByObjectViewsByViewIdData,
+  DeleteV2ObjectsByObjectViewsByViewIdErrors,
+  DeleteV2ObjectsByObjectViewsByViewIdResponses,
   DeleteV2TasksByTaskIdData,
   DeleteV2TasksByTaskIdErrors,
   DeleteV2TasksByTaskIdResponses,
@@ -88,6 +94,9 @@ import type {
   GetV2ListsByListEntriesByEntryIdResponses,
   GetV2ListsByListErrors,
   GetV2ListsByListResponses,
+  GetV2ListsByListViewsByViewIdData,
+  GetV2ListsByListViewsByViewIdErrors,
+  GetV2ListsByListViewsByViewIdResponses,
   GetV2ListsByListViewsData,
   GetV2ListsByListViewsErrors,
   GetV2ListsByListViewsResponses,
@@ -122,6 +131,9 @@ import type {
   GetV2ObjectsByObjectRecordsByRecordIdErrors,
   GetV2ObjectsByObjectRecordsByRecordIdResponses,
   GetV2ObjectsByObjectResponses,
+  GetV2ObjectsByObjectViewsByViewIdData,
+  GetV2ObjectsByObjectViewsByViewIdErrors,
+  GetV2ObjectsByObjectViewsByViewIdResponses,
   GetV2ObjectsByObjectViewsData,
   GetV2ObjectsByObjectViewsErrors,
   GetV2ObjectsByObjectViewsResponses,
@@ -173,6 +185,9 @@ import type {
   PatchV2ListsByListEntriesByEntryIdResponses,
   PatchV2ListsByListErrors,
   PatchV2ListsByListResponses,
+  PatchV2ListsByListViewsByViewIdData,
+  PatchV2ListsByListViewsByViewIdErrors,
+  PatchV2ListsByListViewsByViewIdResponses,
   PatchV2MeetingsByMeetingIdData,
   PatchV2MeetingsByMeetingIdErrors,
   PatchV2MeetingsByMeetingIdResponses,
@@ -185,6 +200,9 @@ import type {
   PatchV2ObjectsByObjectRecordsByRecordIdErrors,
   PatchV2ObjectsByObjectRecordsByRecordIdResponses,
   PatchV2ObjectsByObjectResponses,
+  PatchV2ObjectsByObjectViewsByViewIdData,
+  PatchV2ObjectsByObjectViewsByViewIdErrors,
+  PatchV2ObjectsByObjectViewsByViewIdResponses,
   PatchV2TasksByTaskIdData,
   PatchV2TasksByTaskIdErrors,
   PatchV2TasksByTaskIdResponses,
@@ -223,6 +241,9 @@ import type {
   PostV2ListsByListEntriesQueryErrors,
   PostV2ListsByListEntriesQueryResponses,
   PostV2ListsByListEntriesResponses,
+  PostV2ListsByListViewsData,
+  PostV2ListsByListViewsErrors,
+  PostV2ListsByListViewsResponses,
   PostV2ListsData,
   PostV2ListsErrors,
   PostV2ListsResponses,
@@ -244,6 +265,9 @@ import type {
   PostV2ObjectsByObjectRecordsQueryErrors,
   PostV2ObjectsByObjectRecordsQueryResponses,
   PostV2ObjectsByObjectRecordsResponses,
+  PostV2ObjectsByObjectViewsData,
+  PostV2ObjectsByObjectViewsErrors,
+  PostV2ObjectsByObjectViewsResponses,
   PostV2ObjectsData,
   PostV2ObjectsErrors,
   PostV2ObjectsRecordsSearchData,
@@ -451,6 +475,126 @@ export const getV2ObjectsByObjectViews = <ThrowOnError extends boolean = true>(
   });
 
 /**
+ * Create an object view
+ *
+ * Creates a view of an object with a filter, sorts, shown attributes and kanban settings. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read-write`, `object_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const postV2ObjectsByObjectViews = <ThrowOnError extends boolean = true>(
+  options: Options<PostV2ObjectsByObjectViewsData, ThrowOnError>,
+): RequestResult<
+  PostV2ObjectsByObjectViewsResponses,
+  PostV2ObjectsByObjectViewsErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    PostV2ObjectsByObjectViewsResponses,
+    PostV2ObjectsByObjectViewsErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/objects/{object}/views",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete an object view
+ *
+ * Deletes a view of an object, including an archived view. Records are not changed.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read-write`, `object_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const deleteV2ObjectsByObjectViewsByViewId = <ThrowOnError extends boolean = true>(
+  options: Options<DeleteV2ObjectsByObjectViewsByViewIdData, ThrowOnError>,
+): RequestResult<
+  DeleteV2ObjectsByObjectViewsByViewIdResponses,
+  DeleteV2ObjectsByObjectViewsByViewIdErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteV2ObjectsByObjectViewsByViewIdResponses,
+    DeleteV2ObjectsByObjectViewsByViewIdErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/objects/{object}/views/{view_id}",
+    ...options,
+  });
+
+/**
+ * Get an object view
+ *
+ * Gets a view of an object with its filter, sorts, shown attributes and kanban settings. Attributes, objects, options, statuses and teams are referenced by ID; `metadata` has their titles and slugs.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read`, `object_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const getV2ObjectsByObjectViewsByViewId = <ThrowOnError extends boolean = true>(
+  options: Options<GetV2ObjectsByObjectViewsByViewIdData, ThrowOnError>,
+): RequestResult<
+  GetV2ObjectsByObjectViewsByViewIdResponses,
+  GetV2ObjectsByObjectViewsByViewIdErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetV2ObjectsByObjectViewsByViewIdResponses,
+    GetV2ObjectsByObjectViewsByViewIdErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/objects/{object}/views/{view_id}",
+    ...options,
+  });
+
+/**
+ * Update an object view
+ *
+ * Updates the title, type, filter, sorts, shown attributes or kanban settings of a view of an object. Each given field replaces that part of the view, and an omitted field stays as it is. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read-write`, `object_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const patchV2ObjectsByObjectViewsByViewId = <ThrowOnError extends boolean = true>(
+  options: Options<PatchV2ObjectsByObjectViewsByViewIdData, ThrowOnError>,
+): RequestResult<
+  PatchV2ObjectsByObjectViewsByViewIdResponses,
+  PatchV2ObjectsByObjectViewsByViewIdErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).patch<
+    PatchV2ObjectsByObjectViewsByViewIdResponses,
+    PatchV2ObjectsByObjectViewsByViewIdErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/objects/{object}/views/{view_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
  * List activities
  *
  * Lists all system-defined and user-defined activities in your workspace.
@@ -473,7 +617,7 @@ export const getV2Activities = <ThrowOnError extends boolean = true>(
 /**
  * Create an activity
  *
- * Creates a new custom activity in your workspace. Your workspace must have the custom activities billing feature enabled. Public apps may instead create activities with the integration activities billing feature.
+ * Creates a new custom activity in your workspace. Your workspace must have the custom activities billing feature enabled (unless the request comes from an app: apps may always create activities)
  *
  * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  *
@@ -1485,13 +1629,19 @@ export const putV2ActivitiesByActivityRecordsByRecordId = <ThrowOnError extends 
 /**
  * Query SQL
  *
- * Query records and lists with SQL. Your workspace must be on the Enterprise plan in order to access this endpoint.
+ * Query records and lists with SQL. Your workspace must be on the Ultra plan in order to access this endpoint.
+ *
+ * To query records, you will need the `object_configuration:read` and `record_permission:read` scopes.
+ *
+ * To query list entries, you will need the `list_configuration:read` and `list_entry:read` scopes.
+ *
+ * To query activities, you will need the `activity_configuration:read` and `activity_record:read` scopes.
+ *
+ * To query workspace members, you will need the `user_management:read` scope.
  *
  * This endpoint is rate limited to 2 requests per second.
  *
  * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
- *
- * Required scopes: `record_permission:read`, `object_configuration:read`.
  *
  * Supported token levels: `workspace`, `user`.
  */
@@ -1618,6 +1768,122 @@ export const getV2ListsByListViews = <ThrowOnError extends boolean = true>(
     security: [{ scheme: "bearer", type: "http" }],
     url: "/v2/lists/{list}/views",
     ...options,
+  });
+
+/**
+ * Create a list view
+ *
+ * Creates a view of a list with a filter, sorts, shown attributes and kanban settings. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read-write`, `list_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const postV2ListsByListViews = <ThrowOnError extends boolean = true>(
+  options: Options<PostV2ListsByListViewsData, ThrowOnError>,
+): RequestResult<PostV2ListsByListViewsResponses, PostV2ListsByListViewsErrors, ThrowOnError> =>
+  (options.client ?? client).post<
+    PostV2ListsByListViewsResponses,
+    PostV2ListsByListViewsErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/lists/{list}/views",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete a list view
+ *
+ * Deletes a view of a list, including an archived view. Entries are not changed.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read-write`, `list_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const deleteV2ListsByListViewsByViewId = <ThrowOnError extends boolean = true>(
+  options: Options<DeleteV2ListsByListViewsByViewIdData, ThrowOnError>,
+): RequestResult<
+  DeleteV2ListsByListViewsByViewIdResponses,
+  DeleteV2ListsByListViewsByViewIdErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteV2ListsByListViewsByViewIdResponses,
+    DeleteV2ListsByListViewsByViewIdErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/lists/{list}/views/{view_id}",
+    ...options,
+  });
+
+/**
+ * Get a list view
+ *
+ * Gets a view of a list with its filter, sorts, shown attributes and kanban settings. Attributes, objects, options, statuses and teams are referenced by ID; `metadata` has their titles and slugs.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read`, `list_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const getV2ListsByListViewsByViewId = <ThrowOnError extends boolean = true>(
+  options: Options<GetV2ListsByListViewsByViewIdData, ThrowOnError>,
+): RequestResult<
+  GetV2ListsByListViewsByViewIdResponses,
+  GetV2ListsByListViewsByViewIdErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetV2ListsByListViewsByViewIdResponses,
+    GetV2ListsByListViewsByViewIdErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/lists/{list}/views/{view_id}",
+    ...options,
+  });
+
+/**
+ * Update a list view
+ *
+ * Updates the title, type, filter, sorts, shown attributes or kanban settings of a view of a list. Each given field replaces that part of the view, and an omitted field stays as it is. Attributes, objects, options and statuses can be referenced by slug, ID or title; the response references them by ID, as the get view endpoint does.
+ *
+ * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
+ *
+ * Required scopes: `view:read-write`, `list_configuration:read`.
+ *
+ * Supported token levels: `workspace`, `user`.
+ */
+export const patchV2ListsByListViewsByViewId = <ThrowOnError extends boolean = true>(
+  options: Options<PatchV2ListsByListViewsByViewIdData, ThrowOnError>,
+): RequestResult<
+  PatchV2ListsByListViewsByViewIdResponses,
+  PatchV2ListsByListViewsByViewIdErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).patch<
+    PatchV2ListsByListViewsByViewIdResponses,
+    PatchV2ListsByListViewsByViewIdErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/v2/lists/{list}/views/{view_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 
 /**

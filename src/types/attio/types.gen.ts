@@ -1119,6 +1119,7 @@ export type OutputValue =
         | "KRW"
         | "MYR"
         | "MXN"
+        | "MAD"
         | "NTD"
         | "NZD"
         | "NGN"
@@ -2085,6 +2086,7 @@ export type Attribute = {
         | "KRW"
         | "MYR"
         | "MXN"
+        | "MAD"
         | "NTD"
         | "NZD"
         | "NGN"
@@ -2347,6 +2349,8 @@ export type ViewFilterCondition = {
    * | `location` | `locality` | `empty`, `not_empty` | No value |
    * | `location` | `region` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string |
    * | `location` | `region` | `empty`, `not_empty` | No value |
+   * | `location` | `postcode` | `eq`, `not_eq`, `contains`, `not_contains` | A non-empty string |
+   * | `location` | `postcode` | `empty`, `not_empty` | No value |
    * | `location` | `country_code` | `eq`, `not_eq` | An ISO 3166-1 alpha-2 country code |
    * | `location` | `country_code` | `empty`, `not_empty` | No value |
    * | `domain` | `domain` (default) | `eq`, `not_eq` | A domain or URL, e.g. `example.com` |
@@ -2400,7 +2404,7 @@ export type ViewSort = {
    * | `currency` | `currency_value` (default) |
    * | `select` | `option` (default) |
    * | `status` | `status` (default), `active_from` |
-   * | `personal-name` | `first_name`, `last_name`, `full_name` (default) |
+   * | `personal-name` | `full_name` (default), `first_name`, `last_name` |
    * | `location` | `locality`, `region`, `country_code` |
    * | `domain` | `domain` (default) |
    * | `email-address` | `email_address` (default) |
@@ -2425,6 +2429,41 @@ export type ViewAttribute = {
    * The column title. If omitted, the column shows the title of the attribute.
    */
   title?: string;
+  /**
+   * The calculation that the column footer of a table view shows, on the field that the column shows. Omitted when the column has none. Not allowed on a kanban view, which uses `kanban.aggregation`. In an update, an omitted aggregation keeps the aggregation of a column with the same attribute and field, and `null` removes it. Each field can count and give the percentage of records where it is empty or not empty. `sum`, `mean`, `min` and `max` are only for number, currency and rating attributes.
+   */
+  aggregation?:
+    | "count_empty"
+    | "count_not_empty"
+    | "percent_empty"
+    | "percent_not_empty"
+    | "sum"
+    | "mean"
+    | "max"
+    | "min";
+};
+
+/**
+ * The calculation that the footer of each column of the board shows. `null` when the board has none.
+ */
+export type ViewKanbanAggregation = {
+  attribute: ViewAttributePath;
+  /**
+   * The field to aggregate. If omitted, the default field of the attribute type is used. Location and interaction attributes need a field.
+   */
+  field?: string;
+  /**
+   * The calculation. Each field can count and give the percentage of records where it is empty or not empty. `sum`, `mean`, `min` and `max` are only for number, currency and rating attributes.
+   */
+  type:
+    | "count_empty"
+    | "count_not_empty"
+    | "percent_empty"
+    | "percent_not_empty"
+    | "sum"
+    | "mean"
+    | "max"
+    | "min";
 };
 
 export type ObjectViewWithDefinition = ObjectView & {
@@ -2446,6 +2485,18 @@ export type ObjectViewWithDefinition = ObjectView & {
    */
   kanban?: {
     status_attribute: ViewAttributePath & (string | [string, ViewObjectAttributeRef] | null);
+    /**
+     * Whether the board shows a column for the records that have no status.
+     */
+    show_no_status_column: boolean;
+    /**
+     * How the cards label the attributes that they show: with the attribute icon or with the attribute title.
+     */
+    attribute_label_display: "icon" | "text";
+    aggregation: ViewKanbanAggregation &
+      ({
+        [key: string]: unknown;
+      } | null);
   };
   /**
    * The title and slug of each attribute and object ID in the view, and the title of each option, status and team ID in the filter values. The view only uses IDs, so that it does not change when a slug changes.
@@ -2478,6 +2529,18 @@ export type ListViewWithDefinition = ListView & {
    */
   kanban?: {
     status_attribute: ViewAttributePath & (string | [string, ViewObjectAttributeRef] | null);
+    /**
+     * Whether the board shows a column for the records that have no status.
+     */
+    show_no_status_column: boolean;
+    /**
+     * How the cards label the attributes that they show: with the attribute icon or with the attribute title.
+     */
+    attribute_label_display: "icon" | "text";
+    aggregation: ViewKanbanAggregation &
+      ({
+        [key: string]: unknown;
+      } | null);
   };
   /**
    * The title and slug of each attribute and object ID in the view, and the title of each option, status and team ID in the filter values. The view only uses IDs, so that it does not change when a slug changes.
@@ -3562,6 +3625,321 @@ export type GetV2ObjectsByObjectViewsResponses = {
 export type GetV2ObjectsByObjectViewsResponse =
   GetV2ObjectsByObjectViewsResponses[keyof GetV2ObjectsByObjectViewsResponses];
 
+export type PostV2ObjectsByObjectViewsData = {
+  body: {
+    data: {
+      /**
+       * The title of the view.
+       */
+      title: string;
+      /**
+       * How the view shows records.
+       */
+      type: "table" | "kanban";
+      /**
+       * The filter of the view. Omitted or `null` to show all records.
+       */
+      filter?: ViewFilter | null;
+      /**
+       * The sorts, in order. Omitted for no sorts.
+       */
+      sorts?: Array<ViewSort>;
+      /**
+       * The attributes that the view shows, in display order. Omitted for no attributes, as a new view in the app has.
+       */
+      attributes?: Array<ViewAttribute>;
+      /**
+       * The settings of a kanban view. Required for kanban views and not allowed for table views.
+       */
+      kanban?: {
+        /**
+         * The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry.
+         */
+        status_attribute: ViewAttributePath;
+        /**
+         * Whether the board shows a column for the records that have no status. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`.
+         */
+        show_no_status_column?: boolean;
+        /**
+         * How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`.
+         */
+        attribute_label_display?: "icon" | "text";
+        /**
+         * The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`.
+         */
+        aggregation?: ViewKanbanAggregation | null;
+      };
+    };
+  };
+  path: {
+    /**
+     * A UUID or slug to identify the object.
+     */
+    object: string;
+  };
+  query?: never;
+  url: "/v2/objects/{object}/views";
+};
+
+export type PostV2ObjectsByObjectViewsErrors = {
+  /**
+   * Bad Request
+   */
+  400: {
+    status_code: 400;
+    type: "invalid_request_error";
+    code: string;
+    message: string;
+    path: Array<string | number>;
+  };
+  /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "unauthorized";
+    message: string;
+  };
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+};
+
+export type PostV2ObjectsByObjectViewsError =
+  PostV2ObjectsByObjectViewsErrors[keyof PostV2ObjectsByObjectViewsErrors];
+
+export type PostV2ObjectsByObjectViewsResponses = {
+  /**
+   * Success
+   */
+  200: {
+    data: ObjectViewWithDefinition;
+  };
+};
+
+export type PostV2ObjectsByObjectViewsResponse =
+  PostV2ObjectsByObjectViewsResponses[keyof PostV2ObjectsByObjectViewsResponses];
+
+export type DeleteV2ObjectsByObjectViewsByViewIdData = {
+  body?: never;
+  path: {
+    /**
+     * A UUID or slug to identify the object.
+     */
+    object: string;
+    /**
+     * A UUID identifying the view.
+     */
+    view_id: string;
+  };
+  query?: never;
+  url: "/v2/objects/{object}/views/{view_id}";
+};
+
+export type DeleteV2ObjectsByObjectViewsByViewIdErrors = {
+  /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "unauthorized";
+    message: string;
+  };
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+};
+
+export type DeleteV2ObjectsByObjectViewsByViewIdError =
+  DeleteV2ObjectsByObjectViewsByViewIdErrors[keyof DeleteV2ObjectsByObjectViewsByViewIdErrors];
+
+export type DeleteV2ObjectsByObjectViewsByViewIdResponses = {
+  /**
+   * Success
+   */
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type DeleteV2ObjectsByObjectViewsByViewIdResponse =
+  DeleteV2ObjectsByObjectViewsByViewIdResponses[keyof DeleteV2ObjectsByObjectViewsByViewIdResponses];
+
+export type GetV2ObjectsByObjectViewsByViewIdData = {
+  body?: never;
+  path: {
+    /**
+     * A UUID or slug to identify the object.
+     */
+    object: string;
+    /**
+     * A UUID identifying the view.
+     */
+    view_id: string;
+  };
+  query?: never;
+  url: "/v2/objects/{object}/views/{view_id}";
+};
+
+export type GetV2ObjectsByObjectViewsByViewIdErrors = {
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+  /**
+   * Unprocessable Entity
+   */
+  422: {
+    status_code: 422;
+    type: "invalid_request_error";
+    code: "view_not_encodable";
+    message: string;
+    view_part: "filter" | "sorts" | "attributes" | "kanban";
+    reason: string;
+    stored_id: string | null;
+  };
+};
+
+export type GetV2ObjectsByObjectViewsByViewIdError =
+  GetV2ObjectsByObjectViewsByViewIdErrors[keyof GetV2ObjectsByObjectViewsByViewIdErrors];
+
+export type GetV2ObjectsByObjectViewsByViewIdResponses = {
+  /**
+   * Success
+   */
+  200: {
+    data: ObjectViewWithDefinition;
+  };
+};
+
+export type GetV2ObjectsByObjectViewsByViewIdResponse =
+  GetV2ObjectsByObjectViewsByViewIdResponses[keyof GetV2ObjectsByObjectViewsByViewIdResponses];
+
+export type PatchV2ObjectsByObjectViewsByViewIdData = {
+  body: {
+    data: {
+      /**
+       * The title of the view.
+       */
+      title?: string;
+      /**
+       * How the view shows records. A change to `kanban` requires `kanban.status_attribute`. A change to `table` removes the kanban settings.
+       */
+      type?: "table" | "kanban";
+      /**
+       * The filter of the view, which replaces the current filter. `null` to show all records.
+       */
+      filter?: ViewFilter | null;
+      /**
+       * The sorts, in order, which replace the current sorts.
+       */
+      sorts?: Array<ViewSort>;
+      /**
+       * The attributes that the view shows, in display order, which replace the current attributes. A shown attribute with the same attribute and field keeps its column width and display settings, and its aggregation when it omits `aggregation`.
+       */
+      attributes?: Array<ViewAttribute>;
+      /**
+       * The kanban settings to change. A change of the type to kanban requires `status_attribute`. Not allowed for table views.
+       */
+      kanban?: {
+        /**
+         * The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry.
+         */
+        status_attribute?: ViewAttributePath;
+        /**
+         * Whether the board shows a column for the records that have no status. If omitted, the setting stays as it is.
+         */
+        show_no_status_column?: boolean;
+        /**
+         * How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting stays as it is.
+         */
+        attribute_label_display?: "icon" | "text";
+        /**
+         * The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting stays as it is.
+         */
+        aggregation?: ViewKanbanAggregation | null;
+      };
+    };
+  };
+  path: {
+    /**
+     * A UUID or slug to identify the object.
+     */
+    object: string;
+    /**
+     * A UUID identifying the view.
+     */
+    view_id: string;
+  };
+  query?: never;
+  url: "/v2/objects/{object}/views/{view_id}";
+};
+
+export type PatchV2ObjectsByObjectViewsByViewIdErrors = {
+  /**
+   * Bad Request
+   */
+  400: {
+    status_code: 400;
+    type: "invalid_request_error";
+    code: string;
+    message: string;
+    path: Array<string | number>;
+  };
+  /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "unauthorized";
+    message: string;
+  };
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+};
+
+export type PatchV2ObjectsByObjectViewsByViewIdError =
+  PatchV2ObjectsByObjectViewsByViewIdErrors[keyof PatchV2ObjectsByObjectViewsByViewIdErrors];
+
+export type PatchV2ObjectsByObjectViewsByViewIdResponses = {
+  /**
+   * Success
+   */
+  200: {
+    data: ObjectViewWithDefinition;
+  };
+};
+
+export type PatchV2ObjectsByObjectViewsByViewIdResponse =
+  PatchV2ObjectsByObjectViewsByViewIdResponses[keyof PatchV2ObjectsByObjectViewsByViewIdResponses];
+
 export type GetV2ActivitiesData = {
   body?: never;
   path?: never;
@@ -3984,6 +4362,7 @@ export type PostV2ByTargetByIdentifierAttributesData = {
             | "KRW"
             | "MYR"
             | "MXN"
+            | "MAD"
             | "NTD"
             | "NZD"
             | "NGN"
@@ -4211,6 +4590,7 @@ export type PatchV2ByTargetByIdentifierAttributesByAttributeData = {
             | "KRW"
             | "MYR"
             | "MXN"
+            | "MAD"
             | "NTD"
             | "NZD"
             | "NGN"
@@ -5019,6 +5399,7 @@ export type PostV2ObjectsByObjectRecordsQueryResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -6279,6 +6660,7 @@ export type PostV2ObjectsByObjectRecordsResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -7545,6 +7927,7 @@ export type PutV2ObjectsByObjectRecordsResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -8819,6 +9202,7 @@ export type GetV2ObjectsByObjectRecordsByRecordIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -10085,6 +10469,7 @@ export type PatchV2ObjectsByObjectRecordsByRecordIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -11351,6 +11736,7 @@ export type PutV2ObjectsByObjectRecordsByRecordIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -12656,6 +13042,7 @@ export type GetV2ObjectsByObjectRecordsByRecordIdAttributesByAttributeValuesResp
             | "KRW"
             | "MYR"
             | "MXN"
+            | "MAD"
             | "NTD"
             | "NZD"
             | "NGN"
@@ -13911,6 +14298,7 @@ export type PutV2ObjectsByObjectRecordsByRecordIdAttributesByAttributeValuesResp
             | "KRW"
             | "MYR"
             | "MXN"
+            | "MAD"
             | "NTD"
             | "NZD"
             | "NGN"
@@ -15230,6 +15618,15 @@ export type PostV2ActivitiesByActivityRecordsQueryErrors = {
     message: string;
   };
   /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "billing_error";
+    message: string;
+  };
+  /**
    * Not Found
    */
   404: {
@@ -15393,6 +15790,7 @@ export type PostV2ActivitiesByActivityRecordsQueryResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -16473,7 +16871,7 @@ export type PostV2ActivitiesByActivityRecordsErrors = {
   403: {
     status_code: 403;
     type: "auth_error";
-    code: "unauthorized" | "billing_error";
+    code: "unauthorized";
     message: string;
   };
   /**
@@ -16649,6 +17047,7 @@ export type PostV2ActivitiesByActivityRecordsResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -17735,7 +18134,7 @@ export type PutV2ActivitiesByActivityRecordsErrors = {
   403: {
     status_code: 403;
     type: "auth_error";
-    code: "unauthorized" | "billing_error";
+    code: "unauthorized";
     message: string;
   };
   /**
@@ -17911,6 +18310,7 @@ export type PutV2ActivitiesByActivityRecordsResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -19018,6 +19418,15 @@ export type GetV2ActivitiesByActivityRecordsByRecordIdData = {
 
 export type GetV2ActivitiesByActivityRecordsByRecordIdErrors = {
   /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "billing_error";
+    message: string;
+  };
+  /**
    * Not Found
    */
   404: {
@@ -19181,6 +19590,7 @@ export type GetV2ActivitiesByActivityRecordsByRecordIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -20442,6 +20852,7 @@ export type PatchV2ActivitiesByActivityRecordsByRecordIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -21703,6 +22114,7 @@ export type PutV2ActivitiesByActivityRecordsByRecordIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -23165,6 +23577,321 @@ export type GetV2ListsByListViewsResponses = {
 export type GetV2ListsByListViewsResponse =
   GetV2ListsByListViewsResponses[keyof GetV2ListsByListViewsResponses];
 
+export type PostV2ListsByListViewsData = {
+  body: {
+    data: {
+      /**
+       * The title of the view.
+       */
+      title: string;
+      /**
+       * How the view shows records.
+       */
+      type: "table" | "kanban";
+      /**
+       * The filter of the view. Omitted or `null` to show all records.
+       */
+      filter?: ViewFilter | null;
+      /**
+       * The sorts, in order. Omitted for no sorts.
+       */
+      sorts?: Array<ViewSort>;
+      /**
+       * The attributes that the view shows, in display order. Omitted for no attributes, as a new view in the app has.
+       */
+      attributes?: Array<ViewAttribute>;
+      /**
+       * The settings of a kanban view. Required for kanban views and not allowed for table views.
+       */
+      kanban?: {
+        /**
+         * The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry.
+         */
+        status_attribute: ViewAttributePath;
+        /**
+         * Whether the board shows a column for the records that have no status. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`.
+         */
+        show_no_status_column?: boolean;
+        /**
+         * How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`.
+         */
+        attribute_label_display?: "icon" | "text";
+        /**
+         * The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting of a new kanban view in the app is used: `true`, `icon` and `null`.
+         */
+        aggregation?: ViewKanbanAggregation | null;
+      };
+    };
+  };
+  path: {
+    /**
+     * A UUID or slug to identify the list.
+     */
+    list: string;
+  };
+  query?: never;
+  url: "/v2/lists/{list}/views";
+};
+
+export type PostV2ListsByListViewsErrors = {
+  /**
+   * Bad Request
+   */
+  400: {
+    status_code: 400;
+    type: "invalid_request_error";
+    code: string;
+    message: string;
+    path: Array<string | number>;
+  };
+  /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "unauthorized";
+    message: string;
+  };
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+};
+
+export type PostV2ListsByListViewsError =
+  PostV2ListsByListViewsErrors[keyof PostV2ListsByListViewsErrors];
+
+export type PostV2ListsByListViewsResponses = {
+  /**
+   * Success
+   */
+  200: {
+    data: ListViewWithDefinition;
+  };
+};
+
+export type PostV2ListsByListViewsResponse =
+  PostV2ListsByListViewsResponses[keyof PostV2ListsByListViewsResponses];
+
+export type DeleteV2ListsByListViewsByViewIdData = {
+  body?: never;
+  path: {
+    /**
+     * A UUID or slug to identify the list.
+     */
+    list: string;
+    /**
+     * A UUID identifying the view.
+     */
+    view_id: string;
+  };
+  query?: never;
+  url: "/v2/lists/{list}/views/{view_id}";
+};
+
+export type DeleteV2ListsByListViewsByViewIdErrors = {
+  /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "unauthorized";
+    message: string;
+  };
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+};
+
+export type DeleteV2ListsByListViewsByViewIdError =
+  DeleteV2ListsByListViewsByViewIdErrors[keyof DeleteV2ListsByListViewsByViewIdErrors];
+
+export type DeleteV2ListsByListViewsByViewIdResponses = {
+  /**
+   * Success
+   */
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type DeleteV2ListsByListViewsByViewIdResponse =
+  DeleteV2ListsByListViewsByViewIdResponses[keyof DeleteV2ListsByListViewsByViewIdResponses];
+
+export type GetV2ListsByListViewsByViewIdData = {
+  body?: never;
+  path: {
+    /**
+     * A UUID or slug to identify the list.
+     */
+    list: string;
+    /**
+     * A UUID identifying the view.
+     */
+    view_id: string;
+  };
+  query?: never;
+  url: "/v2/lists/{list}/views/{view_id}";
+};
+
+export type GetV2ListsByListViewsByViewIdErrors = {
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+  /**
+   * Unprocessable Entity
+   */
+  422: {
+    status_code: 422;
+    type: "invalid_request_error";
+    code: "view_not_encodable";
+    message: string;
+    view_part: "filter" | "sorts" | "attributes" | "kanban";
+    reason: string;
+    stored_id: string | null;
+  };
+};
+
+export type GetV2ListsByListViewsByViewIdError =
+  GetV2ListsByListViewsByViewIdErrors[keyof GetV2ListsByListViewsByViewIdErrors];
+
+export type GetV2ListsByListViewsByViewIdResponses = {
+  /**
+   * Success
+   */
+  200: {
+    data: ListViewWithDefinition;
+  };
+};
+
+export type GetV2ListsByListViewsByViewIdResponse =
+  GetV2ListsByListViewsByViewIdResponses[keyof GetV2ListsByListViewsByViewIdResponses];
+
+export type PatchV2ListsByListViewsByViewIdData = {
+  body: {
+    data: {
+      /**
+       * The title of the view.
+       */
+      title?: string;
+      /**
+       * How the view shows records. A change to `kanban` requires `kanban.status_attribute`. A change to `table` removes the kanban settings.
+       */
+      type?: "table" | "kanban";
+      /**
+       * The filter of the view, which replaces the current filter. `null` to show all records.
+       */
+      filter?: ViewFilter | null;
+      /**
+       * The sorts, in order, which replace the current sorts.
+       */
+      sorts?: Array<ViewSort>;
+      /**
+       * The attributes that the view shows, in display order, which replace the current attributes. A shown attribute with the same attribute and field keeps its column width and display settings, and its aggregation when it omits `aggregation`.
+       */
+      attributes?: Array<ViewAttribute>;
+      /**
+       * The kanban settings to change. A change of the type to kanban requires `status_attribute`. Not allowed for table views.
+       */
+      kanban?: {
+        /**
+         * The status attribute whose statuses are the columns of the board, on the view's object or on the parent record of a list entry.
+         */
+        status_attribute?: ViewAttributePath;
+        /**
+         * Whether the board shows a column for the records that have no status. If omitted, the setting stays as it is.
+         */
+        show_no_status_column?: boolean;
+        /**
+         * How the cards label the attributes that they show: with the attribute icon or with the attribute title. If omitted, the setting stays as it is.
+         */
+        attribute_label_display?: "icon" | "text";
+        /**
+         * The calculation that the footer of each column of the board shows. `null` when the board has none. If omitted, the setting stays as it is.
+         */
+        aggregation?: ViewKanbanAggregation | null;
+      };
+    };
+  };
+  path: {
+    /**
+     * A UUID or slug to identify the list.
+     */
+    list: string;
+    /**
+     * A UUID identifying the view.
+     */
+    view_id: string;
+  };
+  query?: never;
+  url: "/v2/lists/{list}/views/{view_id}";
+};
+
+export type PatchV2ListsByListViewsByViewIdErrors = {
+  /**
+   * Bad Request
+   */
+  400: {
+    status_code: 400;
+    type: "invalid_request_error";
+    code: string;
+    message: string;
+    path: Array<string | number>;
+  };
+  /**
+   * Forbidden
+   */
+  403: {
+    status_code: 403;
+    type: "auth_error";
+    code: "unauthorized";
+    message: string;
+  };
+  /**
+   * Not Found
+   */
+  404: {
+    status_code: 404;
+    type: "invalid_request_error";
+    code: "not_found";
+    message: string;
+  };
+};
+
+export type PatchV2ListsByListViewsByViewIdError =
+  PatchV2ListsByListViewsByViewIdErrors[keyof PatchV2ListsByListViewsByViewIdErrors];
+
+export type PatchV2ListsByListViewsByViewIdResponses = {
+  /**
+   * Success
+   */
+  200: {
+    data: ListViewWithDefinition;
+  };
+};
+
+export type PatchV2ListsByListViewsByViewIdResponse =
+  PatchV2ListsByListViewsByViewIdResponses[keyof PatchV2ListsByListViewsByViewIdResponses];
+
 export type PostV2ListsByListEntriesQueryData = {
   body: {
     /**
@@ -23402,6 +24129,7 @@ export type PostV2ListsByListEntriesQueryResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -24659,6 +25387,7 @@ export type PostV2ListsByListEntriesResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -25916,6 +26645,7 @@ export type PutV2ListsByListEntriesResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -27194,6 +27924,7 @@ export type GetV2ListsByListEntriesByEntryIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -28447,6 +29178,7 @@ export type PatchV2ListsByListEntriesByEntryIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -29700,6 +30432,7 @@ export type PutV2ListsByListEntriesByEntryIdResponses = {
                 | "KRW"
                 | "MYR"
                 | "MXN"
+                | "MAD"
                 | "NTD"
                 | "NZD"
                 | "NGN"
@@ -30912,6 +31645,7 @@ export type GetV2ListsByListEntriesByEntryIdAttributesByAttributeValuesResponses
             | "KRW"
             | "MYR"
             | "MXN"
+            | "MAD"
             | "NTD"
             | "NZD"
             | "NGN"
@@ -32166,6 +32900,7 @@ export type PutV2ListsByListEntriesByEntryIdAttributesByAttributeValuesResponses
             | "KRW"
             | "MYR"
             | "MXN"
+            | "MAD"
             | "NTD"
             | "NZD"
             | "NGN"

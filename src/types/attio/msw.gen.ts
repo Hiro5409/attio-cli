@@ -16,11 +16,13 @@ import type {
   DeleteV2CommentsByCommentIdResponses,
   DeleteV2FilesByFileIdResponses,
   DeleteV2ListsByListEntriesByEntryIdResponses,
+  DeleteV2ListsByListViewsByViewIdResponses,
   DeleteV2MeetingsByMeetingIdCallRecordingsByCallRecordingIdResponses,
   DeleteV2MeetingsByMeetingIdResponses,
   DeleteV2NotesByNoteIdResponses,
   DeleteV2ObjectsByObjectRecordsByRecordIdResponses,
   DeleteV2ObjectsByObjectResponses,
+  DeleteV2ObjectsByObjectViewsByViewIdResponses,
   DeleteV2TasksByTaskIdResponses,
   DeleteV2WebhooksByWebhookIdResponses,
   DeleteV2WorkspaceBlocklistAddressesByAddressResponses,
@@ -38,6 +40,7 @@ import type {
   GetV2ListsByListEntriesByEntryIdAttributesByAttributeValuesResponses,
   GetV2ListsByListEntriesByEntryIdResponses,
   GetV2ListsByListResponses,
+  GetV2ListsByListViewsByViewIdResponses,
   GetV2ListsByListViewsResponses,
   GetV2ListsResponses,
   GetV2MeetingsByMeetingIdCallRecordingsByCallRecordingIdResponses,
@@ -51,6 +54,7 @@ import type {
   GetV2ObjectsByObjectRecordsByRecordIdEntriesResponses,
   GetV2ObjectsByObjectRecordsByRecordIdResponses,
   GetV2ObjectsByObjectResponses,
+  GetV2ObjectsByObjectViewsByViewIdResponses,
   GetV2ObjectsByObjectViewsResponses,
   GetV2ObjectsResponses,
   GetV2SelfResponses,
@@ -77,6 +81,8 @@ import type {
   PatchV2ListsByListEntriesByEntryIdData,
   PatchV2ListsByListEntriesByEntryIdResponses,
   PatchV2ListsByListResponses,
+  PatchV2ListsByListViewsByViewIdData,
+  PatchV2ListsByListViewsByViewIdResponses,
   PatchV2MeetingsByMeetingIdData,
   PatchV2MeetingsByMeetingIdResponses,
   PatchV2NotesByNoteIdData,
@@ -85,6 +91,8 @@ import type {
   PatchV2ObjectsByObjectRecordsByRecordIdData,
   PatchV2ObjectsByObjectRecordsByRecordIdResponses,
   PatchV2ObjectsByObjectResponses,
+  PatchV2ObjectsByObjectViewsByViewIdData,
+  PatchV2ObjectsByObjectViewsByViewIdResponses,
   PatchV2TasksByTaskIdData,
   PatchV2TasksByTaskIdResponses,
   PatchV2WebhooksByWebhookIdData,
@@ -111,6 +119,8 @@ import type {
   PostV2ListsByListEntriesQueryData,
   PostV2ListsByListEntriesQueryResponses,
   PostV2ListsByListEntriesResponses,
+  PostV2ListsByListViewsData,
+  PostV2ListsByListViewsResponses,
   PostV2ListsData,
   PostV2ListsResponses,
   PostV2MeetingsByMeetingIdCallRecordingsData,
@@ -125,6 +135,8 @@ import type {
   PostV2ObjectsByObjectRecordsQueryData,
   PostV2ObjectsByObjectRecordsQueryResponses,
   PostV2ObjectsByObjectRecordsResponses,
+  PostV2ObjectsByObjectViewsData,
+  PostV2ObjectsByObjectViewsResponses,
   PostV2ObjectsData,
   PostV2ObjectsRecordsSearchData,
   PostV2ObjectsRecordsSearchResponses,
@@ -396,6 +408,196 @@ export function handleGetV2ObjectsByObjectViews(
     never
   >(
     `${options?.baseUrl ?? "https://api.attio.com"}/v2/objects/:object/views`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandlePostV2ObjectsByObjectViewsResponse = {
+  body: PostV2ObjectsByObjectViewsResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `POST /v2/objects/{object}/views` operation.
+ */
+export function handlePostV2ObjectsByObjectViews(
+  response?:
+    | HandlePostV2ObjectsByObjectViewsResponse
+    | HttpResponseResolver<
+        {
+          object: string;
+        },
+        PostV2ObjectsByObjectViewsData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.post<
+    {
+      object: string;
+    },
+    PostV2ObjectsByObjectViewsData["body"]
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/objects/:object/views`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleDeleteV2ObjectsByObjectViewsByViewIdResponse = {
+  body: DeleteV2ObjectsByObjectViewsByViewIdResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `DELETE /v2/objects/{object}/views/{view_id}` operation.
+ */
+export function handleDeleteV2ObjectsByObjectViewsByViewId(
+  response?:
+    | HandleDeleteV2ObjectsByObjectViewsByViewIdResponse
+    | HttpResponseResolver<
+        {
+          object: string;
+          view_id: string;
+        },
+        never
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.delete<
+    {
+      object: string;
+      view_id: string;
+    },
+    never
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/objects/:object/views/:view_id`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleGetV2ObjectsByObjectViewsByViewIdResponse = {
+  body: GetV2ObjectsByObjectViewsByViewIdResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `GET /v2/objects/{object}/views/{view_id}` operation.
+ */
+export function handleGetV2ObjectsByObjectViewsByViewId(
+  response?:
+    | HandleGetV2ObjectsByObjectViewsByViewIdResponse
+    | HttpResponseResolver<
+        {
+          object: string;
+          view_id: string;
+        },
+        never
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.get<
+    {
+      object: string;
+      view_id: string;
+    },
+    never
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/objects/:object/views/:view_id`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandlePatchV2ObjectsByObjectViewsByViewIdResponse = {
+  body: PatchV2ObjectsByObjectViewsByViewIdResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `PATCH /v2/objects/{object}/views/{view_id}` operation.
+ */
+export function handlePatchV2ObjectsByObjectViewsByViewId(
+  response?:
+    | HandlePatchV2ObjectsByObjectViewsByViewIdResponse
+    | HttpResponseResolver<
+        {
+          object: string;
+          view_id: string;
+        },
+        PatchV2ObjectsByObjectViewsByViewIdData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.patch<
+    {
+      object: string;
+      view_id: string;
+    },
+    PatchV2ObjectsByObjectViewsByViewIdData["body"]
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/objects/:object/views/:view_id`,
     (info) => {
       if (typeof response === "function") {
         return response(info);
@@ -2242,6 +2444,196 @@ export function handleGetV2ListsByListViews(
     never
   >(
     `${options?.baseUrl ?? "https://api.attio.com"}/v2/lists/:list/views`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandlePostV2ListsByListViewsResponse = {
+  body: PostV2ListsByListViewsResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `POST /v2/lists/{list}/views` operation.
+ */
+export function handlePostV2ListsByListViews(
+  response?:
+    | HandlePostV2ListsByListViewsResponse
+    | HttpResponseResolver<
+        {
+          list: string;
+        },
+        PostV2ListsByListViewsData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.post<
+    {
+      list: string;
+    },
+    PostV2ListsByListViewsData["body"]
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/lists/:list/views`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleDeleteV2ListsByListViewsByViewIdResponse = {
+  body: DeleteV2ListsByListViewsByViewIdResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `DELETE /v2/lists/{list}/views/{view_id}` operation.
+ */
+export function handleDeleteV2ListsByListViewsByViewId(
+  response?:
+    | HandleDeleteV2ListsByListViewsByViewIdResponse
+    | HttpResponseResolver<
+        {
+          list: string;
+          view_id: string;
+        },
+        never
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.delete<
+    {
+      list: string;
+      view_id: string;
+    },
+    never
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/lists/:list/views/:view_id`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandleGetV2ListsByListViewsByViewIdResponse = {
+  body: GetV2ListsByListViewsByViewIdResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `GET /v2/lists/{list}/views/{view_id}` operation.
+ */
+export function handleGetV2ListsByListViewsByViewId(
+  response?:
+    | HandleGetV2ListsByListViewsByViewIdResponse
+    | HttpResponseResolver<
+        {
+          list: string;
+          view_id: string;
+        },
+        never
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.get<
+    {
+      list: string;
+      view_id: string;
+    },
+    never
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/lists/:list/views/:view_id`,
+    (info) => {
+      if (typeof response === "function") {
+        return response(info);
+      }
+      const body = response?.body;
+      if (body !== undefined) {
+        return HttpResponse.json(body, { status: response?.status ?? 200 });
+      }
+      if (options?.responseFallback === "passthrough") {
+        return;
+      }
+      return new Response("Not Implemented", {
+        status: 501,
+        statusText: "Not Implemented",
+      });
+    },
+    options,
+  );
+}
+
+export type HandlePatchV2ListsByListViewsByViewIdResponse = {
+  body: PatchV2ListsByListViewsByViewIdResponses[200];
+  status?: 200;
+};
+
+/**
+ * Handler for the `PATCH /v2/lists/{list}/views/{view_id}` operation.
+ */
+export function handlePatchV2ListsByListViewsByViewId(
+  response?:
+    | HandlePatchV2ListsByListViewsByViewIdResponse
+    | HttpResponseResolver<
+        {
+          list: string;
+          view_id: string;
+        },
+        PatchV2ListsByListViewsByViewIdData["body"]
+      >,
+  options?: RequestHandlerOptions,
+): HttpHandler {
+  return http.patch<
+    {
+      list: string;
+      view_id: string;
+    },
+    PatchV2ListsByListViewsByViewIdData["body"]
+  >(
+    `${options?.baseUrl ?? "https://api.attio.com"}/v2/lists/:list/views/:view_id`,
     (info) => {
       if (typeof response === "function") {
         return response(info);
@@ -4572,6 +4964,22 @@ export type MswHandlerFactories = {
    */
   getV2ObjectsByObjectViews: typeof handleGetV2ObjectsByObjectViews;
   /**
+   * Handler for the `POST /v2/objects/{object}/views` operation.
+   */
+  postV2ObjectsByObjectViews: typeof handlePostV2ObjectsByObjectViews;
+  /**
+   * Handler for the `DELETE /v2/objects/{object}/views/{view_id}` operation.
+   */
+  deleteV2ObjectsByObjectViewsByViewId: typeof handleDeleteV2ObjectsByObjectViewsByViewId;
+  /**
+   * Handler for the `GET /v2/objects/{object}/views/{view_id}` operation.
+   */
+  getV2ObjectsByObjectViewsByViewId: typeof handleGetV2ObjectsByObjectViewsByViewId;
+  /**
+   * Handler for the `PATCH /v2/objects/{object}/views/{view_id}` operation.
+   */
+  patchV2ObjectsByObjectViewsByViewId: typeof handlePatchV2ObjectsByObjectViewsByViewId;
+  /**
    * Handler for the `GET /v2/activities` operation.
    */
   getV2Activities: typeof handleGetV2Activities;
@@ -4731,6 +5139,22 @@ export type MswHandlerFactories = {
    * Handler for the `GET /v2/lists/{list}/views` operation.
    */
   getV2ListsByListViews: typeof handleGetV2ListsByListViews;
+  /**
+   * Handler for the `POST /v2/lists/{list}/views` operation.
+   */
+  postV2ListsByListViews: typeof handlePostV2ListsByListViews;
+  /**
+   * Handler for the `DELETE /v2/lists/{list}/views/{view_id}` operation.
+   */
+  deleteV2ListsByListViewsByViewId: typeof handleDeleteV2ListsByListViewsByViewId;
+  /**
+   * Handler for the `GET /v2/lists/{list}/views/{view_id}` operation.
+   */
+  getV2ListsByListViewsByViewId: typeof handleGetV2ListsByListViewsByViewId;
+  /**
+   * Handler for the `PATCH /v2/lists/{list}/views/{view_id}` operation.
+   */
+  patchV2ListsByListViewsByViewId: typeof handlePatchV2ListsByListViewsByViewId;
   /**
    * Handler for the `POST /v2/lists/{list}/entries/query` operation.
    */
@@ -4972,6 +5396,10 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
     getV2ObjectsByObject: wrap(handleGetV2ObjectsByObject),
     patchV2ObjectsByObject: wrap(handlePatchV2ObjectsByObject),
     getV2ObjectsByObjectViews: wrap(handleGetV2ObjectsByObjectViews),
+    postV2ObjectsByObjectViews: wrap(handlePostV2ObjectsByObjectViews),
+    deleteV2ObjectsByObjectViewsByViewId: wrap(handleDeleteV2ObjectsByObjectViewsByViewId),
+    getV2ObjectsByObjectViewsByViewId: wrap(handleGetV2ObjectsByObjectViewsByViewId),
+    patchV2ObjectsByObjectViewsByViewId: wrap(handlePatchV2ObjectsByObjectViewsByViewId),
     getV2Activities: wrap(handleGetV2Activities),
     postV2Activities: wrap(handlePostV2Activities),
     deleteV2ActivitiesByActivity: wrap(handleDeleteV2ActivitiesByActivity),
@@ -5042,6 +5470,10 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
     getV2ListsByList: wrap(handleGetV2ListsByList),
     patchV2ListsByList: wrap(handlePatchV2ListsByList),
     getV2ListsByListViews: wrap(handleGetV2ListsByListViews),
+    postV2ListsByListViews: wrap(handlePostV2ListsByListViews),
+    deleteV2ListsByListViewsByViewId: wrap(handleDeleteV2ListsByListViewsByViewId),
+    getV2ListsByListViewsByViewId: wrap(handleGetV2ListsByListViewsByViewId),
+    patchV2ListsByListViewsByViewId: wrap(handlePatchV2ListsByListViewsByViewId),
     postV2ListsByListEntriesQuery: wrap(handlePostV2ListsByListEntriesQuery),
     postV2ListsByListEntries: wrap(handlePostV2ListsByListEntries),
     putV2ListsByListEntries: wrap(handlePutV2ListsByListEntries),
@@ -5172,6 +5604,15 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
       ),
       invoke(pick.postV2ListsByListEntriesQuery, overrides.postV2ListsByListEntriesQuery),
       invoke(
+        pick.deleteV2ObjectsByObjectViewsByViewId,
+        overrides.deleteV2ObjectsByObjectViewsByViewId,
+      ),
+      invoke(pick.getV2ObjectsByObjectViewsByViewId, overrides.getV2ObjectsByObjectViewsByViewId),
+      invoke(
+        pick.patchV2ObjectsByObjectViewsByViewId,
+        overrides.patchV2ObjectsByObjectViewsByViewId,
+      ),
+      invoke(
         pick.deleteV2ObjectsByObjectRecordsByRecordId,
         overrides.deleteV2ObjectsByObjectRecordsByRecordId,
       ),
@@ -5203,6 +5644,9 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
         pick.putV2ActivitiesByActivityRecordsByRecordId,
         overrides.putV2ActivitiesByActivityRecordsByRecordId,
       ),
+      invoke(pick.deleteV2ListsByListViewsByViewId, overrides.deleteV2ListsByListViewsByViewId),
+      invoke(pick.getV2ListsByListViewsByViewId, overrides.getV2ListsByListViewsByViewId),
+      invoke(pick.patchV2ListsByListViewsByViewId, overrides.patchV2ListsByListViewsByViewId),
       invoke(
         pick.deleteV2ListsByListEntriesByEntryId,
         overrides.deleteV2ListsByListEntriesByEntryId,
@@ -5228,11 +5672,13 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
       ),
       invoke(pick.postV2ObjectsRecordsSearch, overrides.postV2ObjectsRecordsSearch),
       invoke(pick.getV2ObjectsByObjectViews, overrides.getV2ObjectsByObjectViews),
+      invoke(pick.postV2ObjectsByObjectViews, overrides.postV2ObjectsByObjectViews),
       invoke(pick.postV2ObjectsByObjectRecords, overrides.postV2ObjectsByObjectRecords),
       invoke(pick.putV2ObjectsByObjectRecords, overrides.putV2ObjectsByObjectRecords),
       invoke(pick.postV2ActivitiesByActivityRecords, overrides.postV2ActivitiesByActivityRecords),
       invoke(pick.putV2ActivitiesByActivityRecords, overrides.putV2ActivitiesByActivityRecords),
       invoke(pick.getV2ListsByListViews, overrides.getV2ListsByListViews),
+      invoke(pick.postV2ListsByListViews, overrides.postV2ListsByListViews),
       invoke(pick.postV2ListsByListEntries, overrides.postV2ListsByListEntries),
       invoke(pick.putV2ListsByListEntries, overrides.putV2ListsByListEntries),
       invoke(
