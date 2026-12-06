@@ -1,3 +1,3 @@
-const { main } = await import("./cli.ts");
+import { main } from "./cli.ts";
 
 process.exitCode = await main();

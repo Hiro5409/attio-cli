@@ -1,6 +1,7 @@
 import { cli, define } from "gunshi";
 import { plugin } from "gunshi/plugin";
 
+import pkg from "../package.json" with { type: "json" };
 import type { Environment } from "./api/client.ts";
 import { type Operation, operationCommand } from "./commands/operation.ts";
 import { reportError, usageError } from "./errors.ts";
@@ -43,11 +44,9 @@ export async function main(
   env: Environment = process.env,
 ): Promise<number> {
   try {
-    const pkg = await import("../package.json", { with: { type: "json" } });
-
     await cli(argv, rootCommand, {
       name: "attio-api",
-      version: pkg.default.version,
+      version: pkg.version,
       plugins: [
         plugin({
           id: "attio:profile",
