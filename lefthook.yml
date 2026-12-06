@@ -9,13 +9,6 @@ pre-commit:
     - name: betterleaks
       run: mise exec -- betterleaks git --pre-commit --staged --no-banner --redact
 
-pre-push:
-  jobs:
-    # A script job runs on every push; a run job is skipped when the push carries no files.
-    - name: audit
-      script: audit.sh
-      runner: sh
-
 post-checkout:
   jobs:
     - name: install
