@@ -36,7 +36,9 @@ const nextSchema = normalizeSchema(remoteSchema);
 if (process.argv.includes("--check")) {
   const currentSchema: unknown = JSON.parse(await readFile(schemaPath, "utf8"));
   if (!isDeepStrictEqual(currentSchema, remoteSchema)) {
-    throw new Error('Attio API schema changed. Run "vp run api-schema:update" and review.');
+    throw new Error(
+      'Attio API schema changed. Run "vp run api-schema:update" and "vp run generate-types", then review.',
+    );
   }
   console.log("Attio API schema is current.");
 } else {

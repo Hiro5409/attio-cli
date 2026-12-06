@@ -103,7 +103,7 @@ A successful command prints Attio's response to stdout as JSON and exits with 0.
 
 Each attempt waits up to 10 seconds for Attio's response and up to 10 more for its body; a timeout is reported as `NETWORK_ERROR` without a retry. GET, PUT, and DELETE requests are retried up to twice after a rate limit, a server error, or a failed connection. POST and PATCH requests are retried only after a rate limit, because Attio does not process a rate-limited request. A retry waits as long as Attio's `Retry-After` header asks. After `NETWORK_ERROR` or a server error on a write, the write may have taken effect; check before repeating it.
 
-During 0.x, minor releases may change commands; a command's name follows the summary in Attio's schema, so it changes when Attio renames the operation. Pin the version when depending on exact names.
+During 0.x, minor releases may change commands; a command's group and name follow the tag and summary in Attio's schema, so they change when Attio regroups or renames the operation. Pin the version when depending on exact names.
 
 ## Agent skill
 
@@ -132,9 +132,9 @@ node bin/attio-api --help
 
 ## API schema
 
-Everything under `src/types/attio` is generated from the committed OpenAPI snapshot, `openapi/attio-api.json`. A new operation in the schema becomes a command without further work; `openapi-ts.config.ts` lists the operations left out, each with the reason.
+Everything under `src/types/attio` is generated from the committed OpenAPI snapshot, `openapi/attio-api.json`. A new operation that takes path and query parameters and a JSON body and returns JSON becomes a command without further work. Generation fails on any other operation until it gets its own handling or a place among the exclusions in `openapi-ts.config.ts`, each with the reason.
 
-Check whether Attio's published schema changed, then update the snapshot and regenerate:
+The API schema workflow compares the snapshot with Attio's published schema every day and fails when they differ. Check, update the snapshot, and regenerate:
 
 ```sh
 vp run api-schema:check

@@ -130,6 +130,31 @@ const handler: CommandsPlugin["Handler"] = ({ plugin }) => {
     const name = kebab(source.summary);
     if (group.has(name)) throw new Error(`${key} repeats the command "${kebab(tag)} ${name}".`);
 
+    // A command sends options as path and query parameters and --body as JSON, then prints a
+    // successful response as JSON.
+    const statuses = Object.keys(source.responses ?? {});
+    const unsupported = [
+      ...Object.keys({ ...source.parameters?.header, ...source.parameters?.cookie }).map(
+        (parameter) => `parameter ${parameter}`,
+      ),
+      ...(statuses.some((status) => status.startsWith("2")) ? [] : ["no 2xx response"]),
+      ...(source.body && source.body.mediaType !== "application/json"
+        ? [`request ${source.body.mediaType}`]
+        : []),
+      ...Object.entries(source.responses ?? {})
+        .filter(([status]) => /^[123]/.test(status))
+        .filter(
+          ([status, response]) =>
+            !(status.startsWith("2") && response?.mediaType === "application/json"),
+        )
+        .map(
+          ([status, response]) => `response ${status} ${response?.mediaType ?? "without content"}`,
+        ),
+    ];
+    if (unsupported.length > 0) {
+      throw new Error(`${key} needs its own handling or an exclusion: ${unsupported.join(", ")}`);
+    }
+
     const meta = (extra: Record<string, string>) => ({
       resource: "operation",
       resourceId: source.id,
