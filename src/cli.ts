@@ -1,6 +1,5 @@
 import { cli, define } from "gunshi";
 import { plugin } from "gunshi/plugin";
-import { renderHeader } from "gunshi/renderer";
 
 import type { Environment } from "./api/client.ts";
 import { type Operation, operationCommand } from "./commands/operation.ts";
@@ -49,7 +48,6 @@ export async function main(
     await cli(argv, rootCommand, {
       name: "attio-api",
       version: pkg.default.version,
-      strict: true,
       plugins: [
         plugin({
           id: "attio:profile",
@@ -62,8 +60,6 @@ export async function main(
         }),
       ],
       subCommands: commandTree(env),
-      // A header on every run would precede the JSON that scripts and agents parse.
-      renderHeader: (ctx) => (ctx.values.help ? renderHeader(ctx) : Promise.resolve("")),
       // Usage problems go to stderr as JSON, like every other failure.
       renderValidationErrors: null,
       onBeforeCommand: (ctx) => {

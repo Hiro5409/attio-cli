@@ -67,7 +67,6 @@ export default defineConfig({
     entry: ["src/main.ts"],
     format: ["esm"],
     platform: "node",
-    sourcemap: true,
   },
   staged: {
     "*.{js,json,jsonc,md,ts,yaml,yml}": "vp check --fix",

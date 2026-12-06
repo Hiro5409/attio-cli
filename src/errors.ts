@@ -1,5 +1,3 @@
-import * as v from "valibot";
-
 type CliErrorCode =
   | "API_ERROR"
   | "AUTH_REQUIRED"
@@ -30,12 +28,6 @@ export class CliError extends Error {
   }
 }
 
-const AttioErrorBody = v.object({
-  code: v.optional(v.string()),
-  message: v.optional(v.string()),
-  type: v.optional(v.string()),
-});
-
 const HTTP_FAILURES: Record<number, Pick<CliErrorOptions, "code" | "exitCode" | "hint">> = {
   400: {
     code: "BAD_REQUEST",
@@ -63,8 +55,11 @@ function serverFailureHint(status: number): string | undefined {
 
 /** Turns an HTTP failure and the body Attio sent with it into a CLI error. */
 export function httpError(status: number, body: unknown): CliError {
-  const parsed = v.safeParse(AttioErrorBody, body);
-  const { code, message, type } = parsed.success ? parsed.output : {};
+  const field = (name: string): string | undefined => {
+    const value: unknown = body && typeof body === "object" ? Reflect.get(body, name) : undefined;
+    return typeof value === "string" ? value : undefined;
+  };
+  const [code, message, type] = [field("code"), field("message"), field("type")];
   return new CliError(message || `Attio returned HTTP ${status}.`, {
     ...(HTTP_FAILURES[status] ?? {
       code: "API_ERROR",
