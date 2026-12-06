@@ -38,7 +38,15 @@ Uploading and downloading files have no command.
 
 ## Output and failures
 
-A command prints Attio's response to stdout as JSON. A failure prints a JSON object with a stable `code` to stderr and exits with a non-zero status. Rate limits and transient failures are retried.
+A command prints Attio's response to stdout as JSON. A failure prints a JSON object with a stable `code` to stderr and exits with one of the statuses below. Rate limits and transient failures are retried.
+
+| Exit status | Meaning                                                                                                               |
+| ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0           | Success                                                                                                               |
+| 1           | Any other failure                                                                                                     |
+| 2           | The command line or the access token needs fixing: `INVALID_ARGUMENT`, `AUTH_REQUIRED`, `BAD_REQUEST`, `UNAUTHORIZED` |
+| 3           | The token lacks access: `FORBIDDEN`                                                                                   |
+| 4           | Attio still rate limits the request after the retries: `RATE_LIMITED`                                                 |
 
 During 0.x, a minor release may rename or regroup commands when Attio's schema does.
 
