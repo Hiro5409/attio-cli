@@ -240,10 +240,6 @@ describe("attio-api", () => {
 
   test.each([
     { argv: ["meta", "identify", "--format", "table"], name: "an unknown option" },
-    {
-      argv: ["meta", "identify", "--dry-run"],
-      name: "--dry-run on a command that deletes nothing",
-    },
     { argv: ["meta", "identify", "extra"], name: "an unexpected argument" },
     { argv: ["nonexistent"], name: "an unknown command" },
     { argv: [], name: "no command" },
@@ -337,32 +333,14 @@ describe("attio-api records delete-a-record", () => {
   const argv = ["records", "delete-a-record", "--object", "companies", "--record-id", recordId];
   const url = `https://api.attio.com/v2/objects/companies/records/${recordId}`;
 
-  function countDeletes() {
-    const urls: string[] = [];
+  test("deletes the record", async () => {
+    const sent: string[] = [];
     server.use(
       handleDeleteV2ObjectsByObjectRecordsByRecordId(({ request }) => {
-        urls.push(request.url);
+        sent.push(request.url);
         return HttpResponse.json({});
       }),
     );
-    return urls;
-  }
-
-  test("prints the request and sends nothing with --dry-run", async () => {
-    const sent = countDeletes();
-
-    const result = await run([...argv, "--dry-run"], { ATTIO_ACCESS_TOKEN: "test-token" });
-
-    expect(result).toEqual({
-      exitCode: 0,
-      stderr: "",
-      stdout: JSON.stringify({ dry_run: true, method: "DELETE", url }, null, 2),
-    });
-    expect(sent).toEqual([]);
-  });
-
-  test("deletes the record without --dry-run", async () => {
-    const sent = countDeletes();
 
     const result = await run(argv, { ATTIO_ACCESS_TOKEN: "test-token" });
 

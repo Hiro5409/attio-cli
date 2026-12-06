@@ -118,7 +118,6 @@ export const groups = {
         call: getV2Objects,
         description: "List objects",
         example: [],
-        method: "GET",
         options: [],
       }),
       "create-an-object": operation({
@@ -129,7 +128,6 @@ export const groups = {
           "--body",
           '{"data":{"api_slug":"people","singular_noun":"Person","plural_noun":"People"}}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-an-object": operation({
@@ -137,7 +135,6 @@ export const groups = {
         call: deleteV2ObjectsByObject,
         description: "Delete an object",
         example: ["--object", "people"],
-        method: "DELETE",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -153,7 +150,6 @@ export const groups = {
         call: getV2ObjectsByObject,
         description: "Get an object",
         example: ["--object", "people"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -174,7 +170,6 @@ export const groups = {
           "--body",
           '{"data":{"api_slug":"people","singular_noun":"Person","plural_noun":"People"}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -195,7 +190,6 @@ export const groups = {
         call: getV2ObjectsByObjectViews,
         description: "List views for object",
         example: ["--object", "people"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -240,7 +234,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Leads","type":"table","filter":{"and":[{"attribute":"name","op":"contains","value":"Ada"},{"or":[{"attribute":"stage","op":"eq","value":"Lead"},{"attribute":"stage","op":"empty"}]}]},"sorts":[{"attribute":"name","field":"last_name","direction":"asc"}],"attributes":[{"attribute":"name","field":"first_name"}],"kanban":{"status_attribute":["company",{"object":"companies","attribute":"name"}],"show_no_status_column":true,"attribute_label_display":"icon","aggregation":{"attribute":"deal_value","type":"sum"}}}}',
         ],
-        method: "POST",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -256,7 +249,6 @@ export const groups = {
         call: deleteV2ObjectsByObjectViewsByViewId,
         description: "Delete an object view",
         example: ["--object", "people", "--view-id", "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"],
-        method: "DELETE",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -279,7 +271,6 @@ export const groups = {
         call: getV2ObjectsByObjectViewsByViewId,
         description: "Get an object view",
         example: ["--object", "people", "--view-id", "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -309,7 +300,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Leads","type":"kanban","filter":{"and":[{"attribute":"name","op":"contains","value":"Ada"},{"or":[{"attribute":"stage","op":"eq","value":"Lead"},{"attribute":"stage","op":"empty"}]}]},"sorts":[{"attribute":"name","field":"last_name","direction":"asc"}],"attributes":[{"attribute":"name","field":"first_name"}],"kanban":{"status_attribute":["company",{"object":"companies","attribute":"name"}],"show_no_status_column":true,"attribute_label_display":"icon","aggregation":{"attribute":"deal_value","type":"sum"}}}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug to identify the object.",
@@ -332,7 +322,6 @@ export const groups = {
         call: getV2ListsByListViews,
         description: "List views for list",
         example: ["--list", "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the list.",
@@ -377,7 +366,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Leads","type":"table","filter":{"and":[{"attribute":"name","op":"contains","value":"Ada"},{"or":[{"attribute":"stage","op":"eq","value":"Lead"},{"attribute":"stage","op":"empty"}]}]},"sorts":[{"attribute":"name","field":"last_name","direction":"asc"}],"attributes":[{"attribute":"name","field":"first_name"}],"kanban":{"status_attribute":["company",{"object":"companies","attribute":"name"}],"show_no_status_column":true,"attribute_label_display":"icon","aggregation":{"attribute":"deal_value","type":"sum"}}}}',
         ],
-        method: "POST",
         options: [
           {
             description: "A UUID or slug to identify the list.",
@@ -398,7 +386,6 @@ export const groups = {
           "--view-id",
           "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70",
         ],
-        method: "DELETE",
         options: [
           {
             description: "A UUID or slug to identify the list.",
@@ -426,7 +413,6 @@ export const groups = {
           "--view-id",
           "cf7aaeb5-7507-4a84-9c26-9d36e34d7b70",
         ],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the list.",
@@ -456,7 +442,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Leads","type":"kanban","filter":{"and":[{"attribute":"name","op":"contains","value":"Ada"},{"or":[{"attribute":"stage","op":"eq","value":"Lead"},{"attribute":"stage","op":"empty"}]}]},"sorts":[{"attribute":"name","field":"last_name","direction":"asc"}],"attributes":[{"attribute":"name","field":"first_name"}],"kanban":{"status_attribute":["company",{"object":"companies","attribute":"name"}],"show_no_status_column":true,"attribute_label_display":"icon","aggregation":{"attribute":"deal_value","type":"sum"}}}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug to identify the list.",
@@ -484,7 +469,6 @@ export const groups = {
         call: getV2Activities,
         description: "List activities",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -512,7 +496,6 @@ export const groups = {
           "--body",
           '{"data":{"api_slug":"site_visits","singular_noun":"Site visit","plural_noun":"Site visits","extends":"interactions"}}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-an-activity": operation({
@@ -520,7 +503,6 @@ export const groups = {
         call: deleteV2ActivitiesByActivity,
         description: "Delete an activity",
         example: ["--activity", "phone_calls"],
-        method: "DELETE",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -536,7 +518,6 @@ export const groups = {
         call: getV2ActivitiesByActivity,
         description: "Get an activity",
         example: ["--activity", "phone_calls"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -557,7 +538,6 @@ export const groups = {
           "--body",
           '{"data":{"api_slug":"site_visits","singular_noun":"Site visit","plural_noun":"Site visits"}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -579,7 +559,6 @@ export const groups = {
         call: getV2ByTargetByIdentifierAttributes,
         description: "List attributes",
         example: ["--target", "lists", "--identifier", "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"],
-        method: "GET",
         options: [
           {
             description: "Whether the attributes are on an object, a list or an activity.",
@@ -634,7 +613,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Your Attribute","description":"Lorem ipsum","api_slug":"my_attribute","type":"text","is_required":true,"is_unique":true,"is_multiselect":true,"default_value":{"type":"static","template":[{"value":5}]},"relationship":{"object":"companies","title":"Team members","api_slug":"team_members","is_multiselect":false},"config":{"currency":{"default_currency_code":"USD","display_type":"symbol"},"record_reference":{"allowed_objects":["people"]}}}}',
         ],
-        method: "POST",
         options: [
           {
             description:
@@ -666,7 +644,6 @@ export const groups = {
           "--attribute",
           "41252299-f8c7-4b5e-99c9-4ff8321d2f96",
         ],
-        method: "GET",
         options: [
           {
             description: "Whether the attribute is on an object, a list or an activity.",
@@ -706,7 +683,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Your Attribute","description":"Lorem ipsum","api_slug":"my_attribute","is_required":true,"is_unique":true,"default_value":{"type":"static","template":[{"value":5}]},"config":{"currency":{"default_currency_code":"USD","display_type":"symbol"},"record_reference":{"allowed_objects":["people"]}},"is_archived":false}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "Whether the attribute is on an object, a list or an activity.",
@@ -744,7 +720,6 @@ export const groups = {
           "--attribute",
           "41252299-f8c7-4b5e-99c9-4ff8321d2f96",
         ],
-        method: "GET",
         options: [
           {
             description: "Whether the attribute is on an object, a list or an activity.",
@@ -792,7 +767,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Medium"}}',
         ],
-        method: "POST",
         options: [
           {
             description: "Whether the attribute is on an object, a list or an activity.",
@@ -834,7 +808,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Medium","is_archived":false}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "Whether the attribute is on an object, a list or an activity.",
@@ -880,7 +853,6 @@ export const groups = {
           "--attribute",
           "41252299-f8c7-4b5e-99c9-4ff8321d2f96",
         ],
-        method: "GET",
         options: [
           {
             description: "Whether the attribute is on an object or a list.",
@@ -928,7 +900,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"In Progress","celebration_enabled":true,"target_time_in_status":"P0Y0M1DT0H0M0S"}}',
         ],
-        method: "POST",
         options: [
           {
             description: "Whether the attribute is on an object or a list.",
@@ -970,7 +941,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"In Progress","celebration_enabled":true,"target_time_in_status":"P0Y0M1DT0H0M0S","is_archived":false}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "Whether the attribute is on an object or a list.",
@@ -1018,7 +988,6 @@ export const groups = {
           "--body",
           '{"filter":{"name":"Ada Lovelace"},"sorts":[{"direction":"asc","attribute":"name","field":"last_name"}],"limit":500,"offset":0}',
         ],
-        method: "POST",
         options: [
           {
             description: "A UUID or slug to identify the object to list records for.",
@@ -1039,7 +1008,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"name":"Alice Adams","email_addresses":["alice@app.attio.com"]}}}',
         ],
-        method: "POST",
         options: [
           {
             description:
@@ -1063,7 +1031,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"name":"Alice Adams","email_addresses":["alice@app.attio.com"]}}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug to identify the object the record should belong to.",
@@ -1087,7 +1054,6 @@ export const groups = {
         call: deleteV2ObjectsByObjectRecordsByRecordId,
         description: "Delete a record",
         example: ["--object", "people", "--record-id", "891dcbfc-9141-415d-9b2a-2238a6cc012d"],
-        method: "DELETE",
         options: [
           {
             description: "The UUID or slug of the object the record belongs to.",
@@ -1110,7 +1076,6 @@ export const groups = {
         call: getV2ObjectsByObjectRecordsByRecordId,
         description: "Get a record",
         example: ["--object", "people", "--record-id", "891dcbfc-9141-415d-9b2a-2238a6cc012d"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug identifying the object that the record belongs to.",
@@ -1140,7 +1105,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"name":"Alice Adams","email_addresses":["alice@app.attio.com"]}}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug of the object the record belongs to.",
@@ -1170,7 +1134,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"name":"Alice Adams","email_addresses":["alice@app.attio.com"]}}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug of the object the record belongs to.",
@@ -1198,7 +1161,6 @@ export const groups = {
           "--body",
           '{"data":{"primary_record_id":"891dcbfc-9141-415d-9b2a-2238a6cc012d","secondary_record_id":"bf071e1f-6035-429d-b874-d83ea64ea13b"}}',
         ],
-        method: "POST",
         options: [
           {
             description: "A UUID or slug of the object both records belong to.",
@@ -1221,7 +1183,6 @@ export const groups = {
           "--attribute",
           "41252299-f8c7-4b5e-99c9-4ff8321d2f96",
         ],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the object the record belongs to.",
@@ -1284,7 +1245,6 @@ export const groups = {
           "--body",
           '{"data":{"values":[{"value":"Acme (old name)","active_from":"2020-01-01T00:00:00Z","active_until":"2021-06-15T09:30:00Z"},{"value":"Acme Corporation","active_from":"2021-06-15T09:30:00Z","active_until":null}],"replace_history":true}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug to identify the object the record belongs to.",
@@ -1314,7 +1274,6 @@ export const groups = {
         call: getV2ObjectsByObjectRecordsByRecordIdEntries,
         description: "List record entries",
         example: ["--object", "people", "--record-id", "891dcbfc-9141-415d-9b2a-2238a6cc012d"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug identifying the object that the record belongs to.",
@@ -1356,7 +1315,6 @@ export const groups = {
           "--body",
           '{"query":"alan mathis","limit":25,"objects":["people","deals","1b31b79a-ddf9-4d57-a320-884061b2bcff"],"request_as":{"type":"workspace"}}',
         ],
-        method: "POST",
         options: [],
       }),
     },
@@ -1374,7 +1332,6 @@ export const groups = {
           "--body",
           '{"filter":{"direction":"Outbound"},"sorts":[{"direction":"desc","attribute":"timestamp"}],"limit":500,"offset":0}',
         ],
-        method: "POST",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -1395,7 +1352,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"direction":"Outbound"}}}',
         ],
-        method: "POST",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -1418,7 +1374,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"direction":"Outbound"}}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -1447,7 +1402,6 @@ export const groups = {
           "--record-id",
           "5f4f2d9c-2b3e-4a83-9c76-1de3a3f14f26",
         ],
-        method: "DELETE",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -1475,7 +1429,6 @@ export const groups = {
           "--record-id",
           "5f4f2d9c-2b3e-4a83-9c76-1de3a3f14f26",
         ],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -1505,7 +1458,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"direction":"Outbound"}}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -1535,7 +1487,6 @@ export const groups = {
           "--body",
           '{"data":{"values":{"direction":"Outbound"}}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug to identify the activity.",
@@ -1567,7 +1518,6 @@ export const groups = {
           "--body",
           '{"sql":"SELECT * FROM companies WHERE (name = $name OR name = ANY($names)) AND created_at >= $since","parameters":{"name":{"type":"string","value":"Fundstack"},"since":{"type":"timestamp","value":"2023-01-01T15:00:00.000000000Z"},"names":{"type":"list","item_type":"string","value":["Fundstack","Acme"]}}}',
         ],
-        method: "POST",
         options: [],
       }),
     },
@@ -1580,7 +1530,6 @@ export const groups = {
         call: getV2Lists,
         description: "List all lists",
         example: [],
-        method: "GET",
         options: [],
       }),
       "create-a-list": operation({
@@ -1591,7 +1540,6 @@ export const groups = {
           "--body",
           '{"data":{"name":"Enterprise Sales","api_slug":"enterprise_sales","parent_object":"people","workspace_access":"read-and-write","workspace_member_access":[{"workspace_member_id":"50cf242c-7fa3-4cad-87d0-75b1af71c57b","level":"read-and-write"}]}}',
         ],
-        method: "POST",
         options: [],
       }),
       "get-a-list": operation({
@@ -1599,7 +1547,6 @@ export const groups = {
         call: getV2ListsByList,
         description: "Get a list",
         example: ["--list", "33ebdbe9-e529-47c9-b894-0ba25e9c15c0"],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug to identify the list.",
@@ -1620,7 +1567,6 @@ export const groups = {
           "--body",
           '{"data":{"name":"Enterprise Sales","api_slug":"enterprise_sales","workspace_access":"read-and-write","workspace_member_access":[{"workspace_member_id":"50cf242c-7fa3-4cad-87d0-75b1af71c57b","level":"read-and-write"}]}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug to identify the list to update.",
@@ -1646,7 +1592,6 @@ export const groups = {
           "--body",
           '{"filter":{"name":"Ada Lovelace"},"sorts":[{"direction":"asc","attribute":"name","field":"last_name"}],"limit":500,"offset":0}',
         ],
-        method: "POST",
         options: [
           {
             description: "A UUID or slug to identify the list to retrieve entries from.",
@@ -1667,7 +1612,6 @@ export const groups = {
           "--body",
           '{"data":{"parent_record_id":"891dcbfc-9141-415d-9b2a-2238a6cc012d","parent_object":"people","entry_values":{"41252299-f8c7-4b5e-99c9-4ff8321d2f96":"Text value","multiselect_attribute":["Select option 1","Select option 2"]}}}',
         ],
-        method: "POST",
         options: [
           {
             description:
@@ -1689,7 +1633,6 @@ export const groups = {
           "--body",
           '{"data":{"parent_record_id":"891dcbfc-9141-415d-9b2a-2238a6cc012d","parent_object":"people","entry_values":{"41252299-f8c7-4b5e-99c9-4ff8321d2f96":"Text value","multiselect_attribute":["Select option 1","Select option 2"]}}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug of the list the list entry belongs to.",
@@ -1710,7 +1653,6 @@ export const groups = {
           "--entry-id",
           "2e6e29ea-c4e0-4f44-842d-78a891f8c156",
         ],
-        method: "DELETE",
         options: [
           {
             description: "A UUID or slug identifying the list the entry is in.",
@@ -1738,7 +1680,6 @@ export const groups = {
           "--entry-id",
           "2e6e29ea-c4e0-4f44-842d-78a891f8c156",
         ],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug identifying the list the entry is in.",
@@ -1768,7 +1709,6 @@ export const groups = {
           "--body",
           '{"data":{"entry_values":{"41252299-f8c7-4b5e-99c9-4ff8321d2f96":"Text value","multiselect_attribute":["Select option 1","Select option 2"]}}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID or slug of the list the list entry belongs to.",
@@ -1798,7 +1738,6 @@ export const groups = {
           "--body",
           '{"data":{"entry_values":{"41252299-f8c7-4b5e-99c9-4ff8321d2f96":"Text value","multiselect_attribute":["Select option 1","Select option 2"]}}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug of the list the list entry belongs to.",
@@ -1828,7 +1767,6 @@ export const groups = {
           "--attribute",
           "41252299-f8c7-4b5e-99c9-4ff8321d2f96",
         ],
-        method: "GET",
         options: [
           {
             description: "A UUID or slug identifying the list the entry is in.",
@@ -1891,7 +1829,6 @@ export const groups = {
           "--body",
           '{"data":{"values":[{"value":"Acme (old name)","active_from":"2020-01-01T00:00:00Z","active_until":"2021-06-15T09:30:00Z"},{"value":"Acme Corporation","active_from":"2021-06-15T09:30:00Z","active_until":null}],"replace_history":true}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID or slug identifying the list the entry is in.",
@@ -1926,7 +1863,6 @@ export const groups = {
         call: getV2WorkspaceMembers,
         description: "List workspace members",
         example: [],
-        method: "GET",
         options: [],
       }),
       "get-a-workspace-member": operation({
@@ -1934,7 +1870,6 @@ export const groups = {
         call: getV2WorkspaceMembersByWorkspaceMemberId,
         description: "Get a workspace member",
         example: ["--workspace-member-id", "50cf242c-7fa3-4cad-87d0-75b1af71c57b"],
-        method: "GET",
         options: [
           {
             description: "A UUID to identify the workspace member.",
@@ -1955,7 +1890,6 @@ export const groups = {
         call: getV2Notes,
         description: "List notes",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -1997,7 +1931,6 @@ export const groups = {
           "--body",
           '{"data":{"parent_object":"people","parent_record_id":"891dcbfc-9141-415d-9b2a-2238a6cc012d","title":"Initial Prospecting Call Summary","format":"markdown","content":"# Meeting Recap: Q4 Planning\\n\\n**Date:** 2023-10-26\\n**Attendees:** Alex, Jamie, Casey\\n\\n## Key Discussion Points\\n\\n- Reviewed Q3 performance metrics.\\n- Brainstormed key initiatives for Q4.\\n- Discussed budget allocation for ==Project Phoenix==.\\n\\n## Action Items\\n\\n1. Alex to finalize Q4 roadmap by EOD Friday.\\n2. Jamie to schedule follow-up with [Marketing Team](https://app.attio.com/teams/marketing).\\n3. Casey to draft initial budget for ~~Project Chimera~~ (now deferred).\\n\\n*Next steps: Review draft roadmap next week.*","created_at":"2023-01-01T15:00:00.000000000Z","meeting_id":"14beef7a-99f7-4534-a87e-70b564330a4c"}}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-a-note": operation({
@@ -2005,7 +1938,6 @@ export const groups = {
         call: deleteV2NotesByNoteId,
         description: "Delete a note",
         example: ["--note-id", "ff3f3bd4-40f4-4f80-8187-cd02385af424"],
-        method: "DELETE",
         options: [
           {
             description: "A UUID which identifies the note to delete.",
@@ -2021,7 +1953,6 @@ export const groups = {
         call: getV2NotesByNoteId,
         description: "Get a note",
         example: ["--note-id", "ff3f3bd4-40f4-4f80-8187-cd02385af424"],
-        method: "GET",
         options: [
           {
             description: "A UUID which identifies the note.",
@@ -2042,7 +1973,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Initial Prospecting Call Summary","format":"markdown","content":"# Meeting Recap: Q4 Planning\\n\\n**Date:** 2023-10-26\\n**Attendees:** Alex, Jamie, Casey\\n\\n## Key Discussion Points\\n\\n- Reviewed Q3 performance metrics.\\n- Brainstormed key initiatives for Q4.\\n- Discussed budget allocation for ==Project Phoenix==.\\n\\n## Action Items\\n\\n1. Alex to finalize Q4 roadmap by EOD Friday.\\n2. Jamie to schedule follow-up with [Marketing Team](https://app.attio.com/teams/marketing).\\n3. Casey to draft initial budget for ~~Project Chimera~~ (now deferred).\\n\\n*Next steps: Review draft roadmap next week.*"}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID which identifies the note to update.",
@@ -2063,7 +1993,6 @@ export const groups = {
         call: getV2Tasks,
         description: "List tasks",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -2131,7 +2060,6 @@ export const groups = {
           "--body",
           '{"data":{"content":"Follow up on current software solutions","format":"plaintext","deadline_at":"2023-01-01T15:00:00.000000000Z","is_completed":false,"linked_records":["person@company.com","fundstack.com"],"assignees":[{"referenced_actor_type":"workspace-member","referenced_actor_id":"50cf242c-7fa3-4cad-87d0-75b1af71c57b"}]}}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-a-task": operation({
@@ -2139,7 +2067,6 @@ export const groups = {
         call: deleteV2TasksByTaskId,
         description: "Delete a task",
         example: ["--task-id", "649e34f4-c39a-4f4d-99ef-48a36bef8f04"],
-        method: "DELETE",
         options: [
           {
             description: "The ID of the task to delete.",
@@ -2155,7 +2082,6 @@ export const groups = {
         call: getV2TasksByTaskId,
         description: "Get a task",
         example: ["--task-id", "649e34f4-c39a-4f4d-99ef-48a36bef8f04"],
-        method: "GET",
         options: [
           {
             description: "The ID of the task.",
@@ -2176,7 +2102,6 @@ export const groups = {
           "--body",
           '{"data":{"deadline_at":"2023-01-01T15:00:00.000000000Z","is_completed":false,"linked_records":["person@company.com","fundstack.com"],"assignees":[{"referenced_actor_type":"workspace-member","referenced_actor_id":"50cf242c-7fa3-4cad-87d0-75b1af71c57b"}]}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "The ID of the task to update.",
@@ -2198,7 +2123,6 @@ export const groups = {
         call: getV2Threads,
         description: "List threads",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -2255,7 +2179,6 @@ export const groups = {
         call: getV2ThreadsByThreadId,
         description: "Get a thread and its comments",
         example: ["--thread-id", "a649e4d9-435c-43fb-83ba-847b4876f27a"],
-        method: "GET",
         options: [
           {
             description: "A UUID which identifies the thread.",
@@ -2302,7 +2225,6 @@ export const groups = {
           "--body",
           '{"data":{"format":"plaintext","content":"If I put the email address of my colleague on Attio in here, e.g. alice@attio.com, they will be notified. Other emails (e.g. person@example.com) will be turned into clickable links.","author":{"type":"workspace-member","id":"50cf242c-7fa3-4cad-87d0-75b1af71c57b"},"created_at":"2023-01-01T15:00:00.000000000Z","thread_id":"aa1dc1d9-93ac-4c6c-987e-16b6eea9aab2"}}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-a-comment": operation({
@@ -2310,7 +2232,6 @@ export const groups = {
         call: deleteV2CommentsByCommentId,
         description: "Delete a comment",
         example: ["--comment-id", "aa1dc1d9-93ac-4c6c-987e-16b6eea9aab2"],
-        method: "DELETE",
         options: [
           {
             description: "The ID of the comment to delete.",
@@ -2326,7 +2247,6 @@ export const groups = {
         call: getV2CommentsByCommentId,
         description: "Get a comment",
         example: ["--comment-id", "aa1dc1d9-93ac-4c6c-987e-16b6eea9aab2"],
-        method: "GET",
         options: [
           {
             description: "A UUID which identifies the comment.",
@@ -2347,7 +2267,6 @@ export const groups = {
         call: getV2Emails,
         description: "List emails",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -2433,7 +2352,6 @@ export const groups = {
         call: postV2SequencesUnsubscribedEmails,
         description: "Add emails to the unsubscribe list",
         example: ["--body", '{"data":{"email_addresses":["person@example.com"]}}'],
-        method: "POST",
         options: [],
       }),
     },
@@ -2446,7 +2364,6 @@ export const groups = {
         call: getV2WorkspaceBlocklistAddresses,
         description: "List workspace blocklist addresses",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -2474,7 +2391,6 @@ export const groups = {
           "--body",
           '{"data":{"addresses":[{"address":"lists@acme.com","enforcement_level":"blocked"},{"address":"https://www.newsletter.example.com","enforcement_level":"blocked"},{"address":"jane@acme.com","enforcement_level":"protected"}]}}',
         ],
-        method: "PUT",
         options: [],
       }),
       "delete-a-workspace-blocklist-address": operation({
@@ -2482,7 +2398,6 @@ export const groups = {
         call: deleteV2WorkspaceBlocklistAddressesByAddress,
         description: "Delete a workspace blocklist address",
         example: ["--address", "jane@acme.com"],
-        method: "DELETE",
         options: [
           {
             description:
@@ -2504,7 +2419,6 @@ export const groups = {
         call: getV2Meetings,
         description: "List meetings",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -2587,7 +2501,6 @@ export const groups = {
           "--body",
           '{"data":{"title":"Onboarding Session","description":"Getting you up to speed with the platform and answering any questions you have.","start":{"datetime":"2027-11-27T14:00:00Z","timezone":"America/New_York"},"end":{"datetime":"2027-11-27T15:00:00Z","timezone":"America/New_York"},"is_all_day":false,"participants":[{"email_address":"person@company.com","is_organizer":true,"status":"accepted","name":"Simon Mitchell"}],"linked_records":[{"object":"people","record_id":"891dcbfc-9141-415d-9b2a-2238a6cc012d"}]}}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-a-meeting": operation({
@@ -2595,7 +2508,6 @@ export const groups = {
         call: deleteV2MeetingsByMeetingId,
         description: "Delete a meeting",
         example: ["--meeting-id", "cb59ab17-ad15-460c-a126-0715617c0853"],
-        method: "DELETE",
         options: [
           {
             description: "A UUID which identifies the meeting to delete.",
@@ -2611,7 +2523,6 @@ export const groups = {
         call: getV2MeetingsByMeetingId,
         description: "Get a meeting",
         example: ["--meeting-id", "cb59ab17-ad15-460c-a126-0715617c0853"],
-        method: "GET",
         options: [
           {
             description: "A UUID which identifies the meeting.",
@@ -2632,7 +2543,6 @@ export const groups = {
           "--body",
           '{"data":{"linked_records":[{"object":"people","record_id":"891dcbfc-9141-415d-9b2a-2238a6cc012d"}]}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID which identifies the meeting to update.",
@@ -2653,7 +2563,6 @@ export const groups = {
           "--body",
           '{"data":{"linked_records":[{"object":"people","record_id":"891dcbfc-9141-415d-9b2a-2238a6cc012d"}]}}',
         ],
-        method: "PUT",
         options: [
           {
             description: "A UUID which identifies the meeting to update.",
@@ -2675,7 +2584,6 @@ export const groups = {
         call: getV2MeetingsByMeetingIdCallRecordings,
         description: "List call recordings",
         example: ["--meeting-id", "cb59ab17-ad15-460c-a126-0715617c0853"],
-        method: "GET",
         options: [
           {
             description: "The ID of the meeting to list call recordings for.",
@@ -2712,7 +2620,6 @@ export const groups = {
           "--body",
           '{"data":{"video_url":"https://example.com/recording.mp4","transcript":[{"speech":"Hello everyone, welcome to the meeting.","start_time":0.5123,"end_time":3.2123,"speaker":{"name":"Simon Mitchell","email_address":"person@company.com"}}]}}',
         ],
-        method: "POST",
         options: [
           {
             description: "The ID of the meeting this recording belongs to.",
@@ -2733,7 +2640,6 @@ export const groups = {
           "--call-recording-id",
           "e8f2a3b7-9b4d-4c5e-8a1f-3d7b2c5e8f9a",
         ],
-        method: "DELETE",
         options: [
           {
             description: "The ID of the meeting this call recording belongs to.",
@@ -2761,7 +2667,6 @@ export const groups = {
           "--call-recording-id",
           "e8f2a3b7-9b4d-4c5e-8a1f-3d7b2c5e8f9a",
         ],
-        method: "GET",
         options: [
           {
             description: "The ID of the meeting this recording belongs to.",
@@ -2795,7 +2700,6 @@ export const groups = {
           "--call-recording-id",
           "e8f2a3b7-9b4d-4c5e-8a1f-3d7b2c5e8f9a",
         ],
-        method: "GET",
         options: [
           {
             description: "The ID of the meeting.",
@@ -2832,7 +2736,6 @@ export const groups = {
         call: getV2Files,
         description: "List files",
         example: ["--object", "<object>", "--record-id", "<record_id>"],
-        method: "GET",
         options: [
           {
             description: "The object slug or ID.",
@@ -2889,7 +2792,6 @@ export const groups = {
           "--body",
           '{"object":"people","record_id":"bf071e1f-6035-429d-b874-d83ea64ea13b","file_type":"folder","name":"Documents","parent_folder_id":"a1b2c3d4-e5f6-7890-abcd-ef1234567890"}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-a-file": operation({
@@ -2897,7 +2799,6 @@ export const groups = {
         call: deleteV2FilesByFileId,
         description: "Delete a file",
         example: ["--file-id", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"],
-        method: "DELETE",
         options: [
           {
             description: "A UUID which identifies the file to delete.",
@@ -2913,7 +2814,6 @@ export const groups = {
         call: getV2FilesByFileId,
         description: "Get a file",
         example: ["--file-id", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"],
-        method: "GET",
         options: [
           {
             description: "A UUID which identifies the file entry.",
@@ -2935,7 +2835,6 @@ export const groups = {
         call: getV2Webhooks,
         description: "List webhooks",
         example: [],
-        method: "GET",
         options: [
           {
             description:
@@ -2963,7 +2862,6 @@ export const groups = {
           "--body",
           '{"data":{"target_url":"https://example.com/webhook","subscriptions":[{"event_type":"note.created","filter":{"$and":[{"field":"parent_object_id","operator":"equals","value":"97052eb9-e65e-443f-a297-f2d9a4a7f795"}]}}]}}',
         ],
-        method: "POST",
         options: [],
       }),
       "delete-a-webhook": operation({
@@ -2971,7 +2869,6 @@ export const groups = {
         call: deleteV2WebhooksByWebhookId,
         description: "Delete a webhook",
         example: ["--webhook-id", "23e42eaf-323a-41da-b5bb-fd67eebda553"],
-        method: "DELETE",
         options: [
           {
             description: "A UUID identifying the webhook to delete.",
@@ -2987,7 +2884,6 @@ export const groups = {
         call: getV2WebhooksByWebhookId,
         description: "Get a webhook",
         example: ["--webhook-id", "23e42eaf-323a-41da-b5bb-fd67eebda553"],
-        method: "GET",
         options: [
           {
             description: "A UUID which identifies the webhook.",
@@ -3008,7 +2904,6 @@ export const groups = {
           "--body",
           '{"data":{"target_url":"https://example.com/webhook","subscriptions":[{"event_type":"note.created","filter":{"$and":[{"field":"parent_object_id","operator":"equals","value":"97052eb9-e65e-443f-a297-f2d9a4a7f795"}]}}]}}',
         ],
-        method: "PATCH",
         options: [
           {
             description: "A UUID which identifies the webhook.",
@@ -3030,7 +2925,6 @@ export const groups = {
         call: getV2Self,
         description: "Identify",
         example: [],
-        method: "GET",
         options: [],
       }),
     },

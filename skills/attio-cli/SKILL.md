@@ -19,6 +19,6 @@ For a named profile, pass `--profile <name>` to every command, including `meta i
 2. Resolve slugs and IDs with read commands before a write. A select or status value must already exist as an option.
 3. To create something that may already exist, use an upsert command with a unique matching attribute, so that repeating it changes nothing.
 4. Each command returns one page. With `limit` and `offset`, continue until a page comes back short; with a cursor, continue while the response carries a next cursor.
-5. Before a delete, run the same command with `--dry-run` and check that the request it prints names the target you mean.
+5. Before a delete, read the target with the group's get command, or find it with the list command where the group has no get, and check that it is the one you mean.
 
-Check a write's returned values against the requested ones. On failure, act on `error.hint` and `error.message` from stderr.
+Check a write's returned values against the requested ones.

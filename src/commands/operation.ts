@@ -16,13 +16,11 @@ type OperationDetails = {
   body: "none" | "optional" | "required";
   description: string;
   example: readonly string[];
-  method: string;
   options: readonly OperationOption[];
 };
 
 type OperationInput = {
   body?: unknown;
-  fetch?: typeof fetch;
   path?: Record<string, unknown>;
   query?: Record<string, unknown>;
 };
@@ -59,12 +57,6 @@ function optionName(parameter: string): string {
   return parameter.replaceAll("_", "-");
 }
 
-/** Answers with the request it was given instead of sending it. */
-const preview: typeof fetch = (...input) => {
-  const { method, url } = new Request(...input);
-  return Promise.resolve(Response.json({ dry_run: true, method, url }));
-};
-
 /** Quotes an argument for a shell when it holds anything a shell would interpret. */
 function quoted(argument: string): string {
   return /^[\w@%+=:,./-]+$/.test(argument) ? argument : `'${argument.replaceAll("'", `'\\''`)}'`;
@@ -99,10 +91,6 @@ export function operationCommand(group: string, name: string, source: Operation,
     };
   }
 
-  if (source.method === "DELETE") {
-    args["dry-run"] = { description: "Print the request without sending it", type: "boolean" };
-  }
-
   const example = ["attio-api", group, name, ...source.example].map(quoted).join(" ");
   let note = "# Examples contain sample values; supply any required attributes for your target.";
   if (
@@ -133,7 +121,6 @@ export function operationCommand(group: string, name: string, source: Operation,
         if (value !== undefined) (input[option.in] ??= {})[option.name] = value;
       }
       if (typeof values.body === "string") input.body = parseBody(values.body);
-      if (values["dry-run"]) input.fetch = preview;
       const profile = typeof values.profile === "string" ? values.profile : undefined;
       return JSON.stringify(await source.run(attioClient(env, profile), input), null, 2);
     },
