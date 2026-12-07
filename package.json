@@ -54,19 +54,19 @@
     "@hey-api/openapi-ts": "0.0.0-next-20260930190945",
     "@hey-api/shared": "0.0.0-next-20260930190945",
     "@types/node": "26.6.11",
-    "knip": "6.49.0",
-    "msw": "3.0.8",
+    "knip": "6.52.0",
+    "msw": "3.0.9",
     "openapi-sampler": "1.7.11",
     "publint": "0.3.25",
     "typescript": "7.0.2",
-    "valibot": "1.5.0",
+    "valibot": "1.6.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.23.0",
+      "version": "12.26.0",
       "onFail": "download"
     }
   },
