@@ -8,13 +8,13 @@ import { main } from "./cli.ts";
 import { server } from "./test/server.ts";
 import { groups } from "./types/attio/commands.gen.ts";
 import {
-  handleDeleteV2ObjectsByObjectRecordsByRecordId,
-  handleGetV2Files,
-  handleGetV2Self,
-  handleGetV2Tasks,
-  handlePostV2ObjectsByObjectRecordsQuery,
-  handlePutV2ObjectsByObjectRecords,
-} from "./types/attio/msw.gen.ts";
+  deleteV2ObjectsObjectRecordsRecordIdHandler,
+  getV2FilesHandler,
+  getV2SelfHandler,
+  getV2TasksHandler,
+  postV2ObjectsObjectRecordsQueryHandler,
+  putV2ObjectsObjectRecordsHandler,
+} from "./types/attio/handlers.ts";
 
 async function run(argv: string[], env: Record<string, string | undefined> = {}) {
   const stdout: string[] = [];
@@ -55,7 +55,7 @@ const activeToken = {
 describe("attio-api meta identify", () => {
   test("prints the access token's workspace and scopes as JSON", async () => {
     server.use(
-      handleGetV2Self(({ request }) =>
+      getV2SelfHandler(({ request }) =>
         request.headers.get("authorization") === "Bearer test-token"
           ? HttpResponse.json(activeToken)
           : HttpResponse.json({ active: false }),
@@ -78,7 +78,7 @@ describe("attio-api meta identify", () => {
   ])("selects the named profile with %j", async (...argv) => {
     const tokens: (string | null)[] = [];
     server.use(
-      handleGetV2Self(({ request }) => {
+      getV2SelfHandler(({ request }) => {
         tokens.push(request.headers.get("authorization"));
         return HttpResponse.json(activeToken);
       }),
@@ -96,7 +96,7 @@ describe("attio-api meta identify", () => {
   test("rejects a missing profile token without falling back to the default token", async () => {
     const requests: Request[] = [];
     server.use(
-      handleGetV2Self(({ request }) => {
+      getV2SelfHandler(({ request }) => {
         requests.push(request);
         return HttpResponse.json(activeToken);
       }),
@@ -170,7 +170,7 @@ describe("attio-api meta identify", () => {
     { code: "API_ERROR", exitCode: 1, hinted: true, status: 500 },
   ])("reports HTTP $status from Attio as $code", async ({ code, exitCode, hinted, status }) => {
     server.use(
-      handleGetV2Self(() =>
+      getV2SelfHandler(() =>
         HttpResponse.json(
           {
             code: "attio_reason",
@@ -199,7 +199,7 @@ describe("attio-api meta identify", () => {
   });
 
   test("reports a server failure without error metadata with a retry warning", async () => {
-    server.use(handleGetV2Self(() => HttpResponse.json({}, { status: 500 })));
+    server.use(getV2SelfHandler(() => HttpResponse.json({}, { status: 500 })));
 
     const result = await run(["meta", "identify"], { ATTIO_ACCESS_TOKEN: "test-token" });
 
@@ -218,7 +218,7 @@ describe("attio-api meta identify", () => {
 
   test("prints a response that departs from the published schema as Attio returned it", async () => {
     const response = { active: true, scope: null, undocumented: "field" };
-    server.use(handleGetV2Self(() => HttpResponse.json(response)));
+    server.use(getV2SelfHandler(() => HttpResponse.json(response)));
 
     const result = await run(["meta", "identify"], { ATTIO_ACCESS_TOKEN: "test-token" });
 
@@ -254,7 +254,7 @@ describe("attio-api", () => {
 
   test("reports an unreadable JSON response as UNEXPECTED", async () => {
     server.use(
-      handleGetV2Self(
+      getV2SelfHandler(
         () => new HttpResponse("invalid-json", { headers: { "Content-Type": "application/json" } }),
       ),
     );
@@ -267,7 +267,7 @@ describe("attio-api", () => {
   });
 
   test("reports a failed connection separately from an Attio error", async () => {
-    server.use(handleGetV2Self(() => HttpResponse.error()));
+    server.use(getV2SelfHandler(() => HttpResponse.error()));
 
     const result = await run(["meta", "identify"], { ATTIO_ACCESS_TOKEN: "test-token" });
 
@@ -282,7 +282,7 @@ describe("attio-api files list-files", () => {
     const requests: Request[] = [];
     const files = { data: [], pagination: { next_cursor: null } };
     server.use(
-      handleGetV2Files(({ request }) => {
+      getV2FilesHandler(({ request }) => {
         requests.push(request);
         return HttpResponse.json(files);
       }),
@@ -336,7 +336,7 @@ describe("attio-api records delete-a-record", () => {
   test("deletes the record", async () => {
     const sent: string[] = [];
     server.use(
-      handleDeleteV2ObjectsByObjectRecordsByRecordId(({ request }) => {
+      deleteV2ObjectsObjectRecordsRecordIdHandler(({ request }) => {
         sent.push(request.url);
         return HttpResponse.json({});
       }),
@@ -358,7 +358,7 @@ describe("attio-api tasks list-tasks", () => {
   ])("sends is_completed=$sent for $argv", async ({ argv, sent }) => {
     const queries: (string | null)[] = [];
     server.use(
-      handleGetV2Tasks(({ request }) => {
+      getV2TasksHandler(({ request }) => {
         queries.push(new URL(request.url).searchParams.get("is_completed"));
         return HttpResponse.json({ data: [] });
       }),
@@ -377,7 +377,7 @@ describe("attio-api records list-records", () => {
   test("puts the object in the path and sends the body as given", async () => {
     const requests: { body: unknown; method: string; url: string }[] = [];
     server.use(
-      handlePostV2ObjectsByObjectRecordsQuery(async ({ request }) => {
+      postV2ObjectsObjectRecordsQueryHandler(async ({ request }) => {
         requests.push({ body: await request.json(), method: request.method, url: request.url });
         return HttpResponse.json({ data: [] });
       }),
@@ -407,7 +407,7 @@ describe("attio-api records upsert-a-record", () => {
   test("sends values in Attio's shorthand as given, leaving their validation to Attio", async () => {
     const requests: { body: unknown; method: string; url: string }[] = [];
     server.use(
-      handlePutV2ObjectsByObjectRecords(async ({ request }) => {
+      putV2ObjectsObjectRecordsHandler(async ({ request }) => {
         requests.push({ body: await request.json(), method: request.method, url: request.url });
         return HttpResponse.json({ code: "x", message: "stop here", type: "x" }, { status: 400 });
       }),
@@ -490,7 +490,7 @@ describe("rate limiting", () => {
   test("retries a read that Attio rate limited", async () => {
     let calls = 0;
     server.use(
-      handleGetV2Self(() => {
+      getV2SelfHandler(() => {
         calls += 1;
         return calls === 1 ? rateLimited() : HttpResponse.json({ active: false });
       }),
@@ -509,7 +509,7 @@ describe("rate limiting", () => {
   test("retries a write that Attio rate limited, because Attio did not process it", async () => {
     let calls = 0;
     server.use(
-      handlePostV2ObjectsByObjectRecordsQuery(() => {
+      postV2ObjectsObjectRecordsQueryHandler(() => {
         calls += 1;
         return calls === 1 ? rateLimited() : HttpResponse.json({ data: [] });
       }),
@@ -526,7 +526,7 @@ describe("rate limiting", () => {
   test("reports a write that stays rate limited as RATE_LIMITED once the retries run out", async () => {
     let calls = 0;
     server.use(
-      handlePostV2ObjectsByObjectRecordsQuery(() => {
+      postV2ObjectsObjectRecordsQueryHandler(() => {
         calls += 1;
         return rateLimited();
       }),
@@ -546,7 +546,7 @@ describe("rate limiting", () => {
   test("sends a write once when the connection fails, because Attio may have processed it", async () => {
     let calls = 0;
     server.use(
-      handlePostV2ObjectsByObjectRecordsQuery(() => {
+      postV2ObjectsObjectRecordsQueryHandler(() => {
         calls += 1;
         return HttpResponse.error();
       }),

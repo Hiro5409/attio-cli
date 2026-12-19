@@ -8,12 +8,8 @@
       "separateMajorMinor": false
     },
     {
-      "description": "Keep the TypeScript 7-compatible OpenAPI generator packages on their shared prerelease channel.",
-      "matchPackageNames": ["@hey-api/openapi-ts", "@hey-api/shared"],
-      "groupName": "Hey API",
-      "allowedVersions": "/^0\\.0\\.0-next-/",
-      "ignoreUnstable": false,
-      "dependencyDashboardApproval": true
+      "matchPackageNames": ["kubb", "@kubb/**"],
+      "groupName": "Kubb"
     },
     {
       "description": "Review compatibility override updates separately from Vite+.",

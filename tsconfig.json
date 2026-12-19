@@ -18,5 +18,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["openapi-ts.config.ts", "scripts", "src", "vite.config.ts"]
+  "include": ["kubb.config.ts", "openapi", "scripts", "src", "vite.config.ts"]
 }

@@ -2,7 +2,7 @@ import { type Args, define } from "gunshi";
 
 import { attioClient, type Environment } from "../api/client.ts";
 import { usageError } from "../errors.ts";
-import type { Client } from "../types/attio/client/index.ts";
+import type { ClientInstance as Client } from "../types/attio/.kubb/client.ts";
 
 type OperationOption = {
   description: string;

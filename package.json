@@ -42,7 +42,7 @@
     "check:generated": "vp run generate-types && git diff --exit-code -- src/types && test -z \"$(git ls-files --others --exclude-standard -- src/types)\"",
     "api-schema:update": "node scripts/update-api-schema.ts",
     "api-schema:check": "node scripts/update-api-schema.ts --check",
-    "generate-types": "openapi-ts --file openapi-ts.config.ts",
+    "generate-types": "kubb generate --no-lockfile && vp fmt src/types/attio",
     "prepack": "vp pack",
     "prepublishOnly": "vp run check"
   },
@@ -51,10 +51,13 @@
     "ky": "^2.2.0"
   },
   "devDependencies": {
-    "@hey-api/openapi-ts": "0.0.0-next-20260930190945",
-    "@hey-api/shared": "0.0.0-next-20260930190945",
+    "@kubb/ast": "5.42.0",
+    "@kubb/plugin-fetch": "6.10.0",
+    "@kubb/plugin-msw": "6.4.6",
+    "@kubb/plugin-ts": "6.0.14",
     "@types/node": "26.6.12",
     "knip": "6.55.0",
+    "kubb": "5.42.0",
     "msw": "3.0.10",
     "openapi-sampler": "1.7.11",
     "publint": "0.3.25",

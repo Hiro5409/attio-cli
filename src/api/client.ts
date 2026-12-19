@@ -3,7 +3,11 @@ import { validateHeaderValue } from "node:http";
 import ky, { isHTTPError, isNetworkError, isTimeoutError, type RetryOptions } from "ky";
 
 import { CliError, httpError, networkError, usageError } from "../errors.ts";
-import { type Client, createClient } from "../types/attio/client/index.ts";
+import {
+  type ClientInstance as Client,
+  createFetch,
+  toRequestInit,
+} from "../types/attio/.kubb/client.ts";
 
 export type Environment = Record<string, string | undefined>;
 
@@ -17,8 +21,7 @@ const writeRetry: RetryOptions = {
 };
 
 /** Sends a request through Ky for its timeout and its retries. */
-async function transport(...input: Parameters<typeof fetch>): Promise<Response> {
-  const request = new Request(...input);
+async function send(request: Request): Promise<Response> {
   const pending = ky(request, WRITE_METHODS.has(request.method) ? { retry: writeRetry } : {});
   // Ky's timeout covers a body only when Ky reads it, so the body is read here and handed on whole.
   const [response, body] = await Promise.all([pending, pending.text()]);
@@ -58,17 +61,18 @@ export function attioClient(env: Environment, profile?: string): Client {
     });
   }
 
-  const client = createClient({
-    auth: accessToken,
-    baseUrl: "https://api.attio.com",
-    fetch: transport,
-    headers: { Accept: "application/json" },
-    throwOnError: true,
+  return createFetch({
+    headers: { Accept: "application/json", Authorization: "Bearer " + accessToken },
+    async transport(input) {
+      const request = new Request(input.url, toRequestInit(input));
+      try {
+        const response = await send(request);
+        return { request, response, webResponse: response };
+      } catch (error) {
+        if (isHTTPError(error)) throw httpError(error.response.status, error.data);
+        if (isNetworkError(error) || isTimeoutError(error)) throw networkError(error);
+        throw error;
+      }
+    },
   });
-  client.interceptors.error.use((error) => {
-    // Ky raises HTTP failures itself once its retries run out, with Attio's body already parsed.
-    if (isHTTPError(error)) return httpError(error.response.status, error.data);
-    return isNetworkError(error) || isTimeoutError(error) ? networkError(error) : error;
-  });
-  return client;
 }

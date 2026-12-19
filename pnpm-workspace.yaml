@@ -1,8 +1,6 @@
 minimumReleaseAge: 1440
 
 overrides:
-  # GHSA-r3ph-w7gj-g6xm: the OpenAPI generator resolves a js-yaml release older than the fix.
-  js-yaml: 5.5.0
   vite@*: "catalog:"
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000

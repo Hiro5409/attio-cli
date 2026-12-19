@@ -1,30 +1,11 @@
-import {
-  $,
-  type DefinePlugin,
-  definePluginConfig,
-  type IR,
-  type Plugin,
-} from "@hey-api/openapi-ts";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { factory } from "@kubb/ast";
+import { defineExtension, getResolver, operationKey } from "kubb/kit";
 import { sample } from "openapi-sampler";
 import * as v from "valibot";
-
-type Options = {
-  /** Operations that get no command, keyed by "METHOD /path", each with the reason. */
-  exclude: Record<string, string>;
-};
-
-type UserConfig = Plugin.Name<"commands"> & Plugin.Hooks & Plugin.UserExports & Options;
-
-type Config = Plugin.Name<"commands"> & Plugin.Hooks & Plugin.Exports & Options;
-
-type CommandsPlugin = DefinePlugin<UserConfig, Config>;
-
-declare module "@hey-api/shared" {
-  interface PluginConfigMap {
-    commands: CommandsPlugin["Types"];
-  }
-}
-
 const BodySchema = v.custom<Parameters<typeof sample>[0]>(
   (input) => typeof input === "object" && input !== null,
 );
@@ -36,16 +17,30 @@ const Spec = v.looseObject({
     v.record(
       v.string(),
       v.object({
+        tags: v.strictTuple([v.string()]),
+        summary: v.string(),
+        responses: v.record(
+          v.string(),
+          v.object({ content: v.optional(v.record(v.string(), v.unknown())) }),
+        ),
         parameters: v.optional(
           v.array(
             v.object({
               name: v.string(),
-              schema: v.optional(v.object({ example: v.optional(v.unknown()) })),
+              description: v.optional(v.string()),
+              in: v.picklist(["path", "query"]),
+              required: v.optional(v.boolean()),
+              schema: v.object({
+                description: v.optional(v.string()),
+                example: v.optional(v.unknown()),
+                type: v.union([v.string(), v.array(v.string())]),
+              }),
             }),
           ),
         ),
         requestBody: v.optional(
           v.object({
+            required: v.optional(v.boolean()),
             content: v.object({
               "application/json": v.optional(
                 v.object({
@@ -63,193 +58,150 @@ const Spec = v.looseObject({
   tags: v.optional(v.array(v.object({ description: v.optional(v.string()), name: v.string() }))),
 });
 
-const OPTION_TYPES = new Set(["boolean", "integer", "string"]);
-const RESERVED_OPTIONS = new Set(["body", "help", "profile", "version"]);
-
-/** "Call recordings" becomes "call-recordings", the form Attio's documentation uses in its URLs. */
-function kebab(text: string): string {
-  return text
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, "-")
-    .replaceAll(/^-|-$/g, "");
+export function commands(input: string) {
+  const symbols = new Map<string, string>();
+  return defineExtension({
+    kind: "plugin",
+    meta: { name: "attio-commands" },
+    dependencies: { "plugin-fetch": {} },
+    hooks: {
+      "kubb:plugin:visit:start"() {
+        symbols.clear();
+      },
+      "kubb:plugin:visit:operation"(node) {
+        assert(node.method, node.operationId);
+        const resolver = getResolver("plugin-fetch");
+        const key = node.method.toUpperCase() + " " + node.path;
+        assert(!symbols.has(key), `Duplicate operation: ${key}`);
+        symbols.set(
+          key,
+          resolver.resolveName({ key: operationKey(node), name: resolver.name(node.operationId) }),
+        );
+      },
+      async "kubb:plugin:visit:end"(ctx) {
+        const source = render(
+          v.parse(Spec, JSON.parse(readFileSync(join(ctx.config.root, input), "utf8"))),
+          symbols,
+        );
+        const baseName = "commands.gen.ts";
+        await ctx.addFile(
+          factory.createFile({
+            baseName,
+            path: join(ctx.root, baseName),
+            sources: [
+              factory.createSource({ name: "groups", nodes: [factory.createText(source)] }),
+            ],
+          }),
+        );
+      },
+    },
+  })();
 }
 
-/** The first sentence of a tag's description, with Markdown links reduced to their text. */
-function summary(description: string | undefined): string {
-  const text = (description ?? "").replaceAll(/\[([^\]]+)\]\([^)]*\)/g, "$1");
-  // A sentence ends where the next one starts with a capital, so "e.g. a person" stays whole.
-  return /^.*?\.(?=\s+[A-Z]|\s*$)/.exec(text)?.[0] ?? text;
-}
+function render(spec: v.InferOutput<typeof Spec>, symbols: ReadonlyMap<string, string>) {
+  // Downloads redirect and uploads require multipart data. The CLI exchanges JSON.
+  const skip = new Set(["GET /v2/files/{file_id}/download", "POST /v2/files/upload"]);
+  const kebab = (s: string) =>
+    s
+      .toLowerCase()
+      .replaceAll(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  const groups = new Map<string, Map<string, string>>();
+  const tags = new Map(
+    (spec.tags ?? []).map((t) => [
+      kebab(t.name),
+      (t.description ?? "")
+        .replaceAll(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .match(/^.*?\.(?=\s+[A-Z]|\s*$)/)?.[0] ??
+        t.description ??
+        "",
+    ]),
+  );
+  for (const [path, item] of Object.entries(spec.paths))
+    for (const [method, op] of Object.entries(item).sort(([a], [b]) => a.localeCompare(b))) {
+      const key = method.toUpperCase() + " " + path;
+      if (skip.delete(key)) continue;
 
-/** The command-line option type for a path or query parameter. */
-function optionType(parameter: IR.ParameterObject): string {
-  const schema = parameter.schema;
-  // An array's items would otherwise pass for the alternatives of a union.
-  if (schema.type === "array") {
-    throw new Error(`Unsupported array parameter "${parameter.name}".`);
-  }
-  // A nullable string arrives as a union of string and null; an enum of strings as an enum.
-  const candidates = schema.items?.length ? schema.items : [schema];
-  const types = new Set(candidates.map((item) => item.type).filter((type) => type !== "null"));
-  const [type] = types;
-  if (types.size !== 1 || !type || !OPTION_TYPES.has(type)) {
-    throw new Error(
-      `Unsupported parameter schema for "${parameter.name}": ${JSON.stringify(schema)}`,
-    );
-  }
-  return type;
-}
-
-const handler: CommandsPlugin["Handler"] = ({ plugin }) => {
-  const operation = plugin.symbolFactory.register("operation", {
-    external: "../../commands/operation.ts",
-  });
-  const spec = v.parse(Spec, plugin.context.spec);
-  const documented = new Map(
-    Object.entries(spec.paths).flatMap(([path, item]) =>
-      Object.entries(item).map(([method, details]): [string, typeof details] => [
-        `${method.toUpperCase()} ${path}`,
-        details,
+      assert(op.summary, `${key} needs a summary to name its command.`);
+      const ok = Object.entries(op.responses).filter(([status]) => status.startsWith("2"));
+      assert(
+        ok.length &&
+          ok.every(([, r]) => Object.keys(r.content ?? {}).every((m) => m === "application/json")),
+        `${key} needs a JSON or empty success response.`,
+      );
+      const group = kebab(op.tags[0]);
+      const name = kebab(op.summary);
+      const call = symbols.get(key);
+      assert(call, `No Fetch client for ${key}`);
+      const params = (op.parameters ?? []).sort((a, b) => a.in.localeCompare(b.in));
+      const names = new Set(["body", "profile", "version", "help"]);
+      const options = params.map((p) => {
+        const type = [p.schema.type].flat().filter((t) => t !== "null");
+        assert(
+          !names.has(p.name) &&
+            type.length === 1 &&
+            type[0] !== undefined &&
+            ["string", "integer", "boolean"].includes(type[0]),
+          `${key} cannot expose ${p.in} parameter "${p.name}" as a CLI option.`,
+        );
+        names.add(p.name);
+        return {
+          description: p.description ?? p.schema.description ?? "",
+          in: p.in,
+          name: p.name,
+          required: p.required ?? false,
+          type: type[0],
+        };
+      });
+      const example = params
+        .filter((p) => p.required)
+        .flatMap((p) => [
+          "--" + p.name.replaceAll("_", "-"),
+          String(p.schema.example ?? "<" + p.name + ">"),
+        ]);
+      const media = op.requestBody?.content["application/json"];
+      if (op.requestBody) assert(media, `${key} requires a JSON request body.`);
+      if (media) {
+        const provided =
+          media.example !== undefined
+            ? media.example
+            : Object.values(media.examples ?? {})[0]?.value;
+        example.push(
+          "--body",
+          JSON.stringify(
+            provided === undefined ? sample(media.schema, { skipReadOnly: true }, spec) : provided,
+          ),
+        );
+      }
+      const data = {
+        body: media ? (op.requestBody?.required ? "required" : "optional") : "none",
+        description: op.summary,
+        example,
+        options,
+      };
+      const members = groups.get(group) ?? new Map<string, string>();
+      assert(!members.has(name), key + " repeats " + group + " " + name);
+      members.set(name, "operation({call:sdk." + call + ",..." + JSON.stringify(data) + "})");
+      groups.set(group, members);
+    }
+  assert.equal(skip.size, 0, "Unknown exclusions: " + [...skip].join(", "));
+  const fields = (map: ReadonlyMap<string, string>) =>
+    Array.from(map, ([name, value]) => JSON.stringify(name) + ":" + value).join(",\n");
+  const body = fields(
+    new Map(
+      Array.from(groups, ([g, members]) => [
+        g,
+        "{description:" +
+          JSON.stringify(tags.get(g) ?? "") +
+          ",commands:{" +
+          fields(members) +
+          "}}",
       ]),
     ),
   );
-  const excluded = new Set(Object.keys(plugin.config.exclude));
-  const groups = new Map<string, Map<string, ReturnType<typeof $.object>>>();
-
-  plugin.forEach("operation", ({ operation: source }) => {
-    const key = `${source.method.toUpperCase()} ${source.path}`;
-    if (excluded.delete(key)) return;
-
-    // Attio names every operation with one tag and a summary; its documentation URLs use the same pair.
-    const [tag, ...otherTags] = source.tags ?? [];
-    if (!tag || otherTags.length > 0 || !source.summary) {
-      throw new Error(`${key} needs exactly one tag and a summary to be named.`);
-    }
-    const group = groups.get(kebab(tag)) ?? new Map<string, ReturnType<typeof $.object>>();
-    groups.set(kebab(tag), group);
-    const name = kebab(source.summary);
-    if (group.has(name)) throw new Error(`${key} repeats the command "${kebab(tag)} ${name}".`);
-
-    // A command sends options as path and query parameters and --body as JSON, then prints a
-    // successful response as JSON.
-    const statuses = Object.keys(source.responses ?? {});
-    const unsupported = [
-      ...Object.keys({ ...source.parameters?.header, ...source.parameters?.cookie }).map(
-        (parameter) => `parameter ${parameter}`,
-      ),
-      ...(statuses.some((status) => status.startsWith("2")) ? [] : ["no 2xx response"]),
-      ...(source.body && source.body.mediaType !== "application/json"
-        ? [`request ${source.body.mediaType}`]
-        : []),
-      ...Object.entries(source.responses ?? {})
-        .filter(([status]) => /^[123]/.test(status))
-        .filter(
-          ([status, response]) =>
-            !(status.startsWith("2") && response?.mediaType === "application/json"),
-        )
-        .map(
-          ([status, response]) => `response ${status} ${response?.mediaType ?? "without content"}`,
-        ),
-    ];
-    if (unsupported.length > 0) {
-      throw new Error(`${key} needs its own handling or an exclusion: ${unsupported.join(", ")}`);
-    }
-
-    const meta = (extra: Record<string, string>) => ({
-      resource: "operation",
-      resourceId: source.id,
-      ...extra,
-    });
-    const reference = (extra: Record<string, string>) =>
-      $.lazy((ctx) => ctx.access(plugin.referenceSymbol(meta(extra))));
-
-    const parameters = (["path", "query"] as const).flatMap((location) =>
-      Object.values(source.parameters?.[location] ?? {}).map((parameter) => ({
-        location,
-        parameter,
-      })),
-    );
-    const names = parameters.map(({ parameter }) => parameter.name);
-    if (new Set(names).size !== names.length || names.some((item) => RESERVED_OPTIONS.has(item))) {
-      throw new Error(`${key} has parameters that cannot become options: ${names.join(", ")}`);
-    }
-
-    // The arguments of one run, built from the sample values Attio's schema gives.
-    const details = documented.get(key);
-    if (!details) throw new Error(`${key} is missing from the schema's paths.`);
-    const samples = new Map(details.parameters?.map((item) => [item.name, item.schema?.example]));
-    const example = parameters
-      .filter(({ parameter }) => parameter.required)
-      .flatMap(({ parameter }) => [
-        `--${parameter.name.replaceAll("_", "-")}`,
-        String(samples.get(parameter.name) ?? `<${parameter.name}>`),
-      ]);
-    const media = details.requestBody?.content["application/json"];
-    if (media) {
-      // OpenAPI media-type examples take precedence over schema examples.
-      const provided =
-        media.example !== undefined ? media.example : Object.values(media.examples ?? {})[0]?.value;
-      const body =
-        provided === undefined ? sample(media.schema, { skipReadOnly: true }, spec) : provided;
-      example.push("--body", JSON.stringify(body));
-    }
-
-    group.set(
-      name,
-      $.object()
-        .pretty()
-        .prop(
-          "body",
-          $.literal(source.body ? (source.body.required ? "required" : "optional") : "none"),
-        )
-        .prop("call", reference({ category: "sdk" }))
-        .prop("description", $.literal(source.summary))
-        .prop("example", $.array(...example.map((item) => $.literal(item))))
-        .prop(
-          "options",
-          $.array(
-            ...parameters.map(({ location, parameter }) =>
-              $.object()
-                .prop(
-                  "description",
-                  $.literal(parameter.description ?? parameter.schema.description ?? ""),
-                )
-                .prop("in", $.literal(location))
-                .prop("name", $.literal(parameter.name))
-                .prop("required", $.literal(parameter.required ?? false))
-                .prop("type", $.literal(optionType(parameter))),
-            ),
-          ),
-        ),
-    );
-  });
-
-  if (excluded.size > 0) {
-    throw new Error(`Excluded operations the schema does not have: ${[...excluded].join(", ")}`);
-  }
-
-  const { tags = [] } = spec;
-  const descriptions = new Map(tags.map((tag) => [kebab(tag.name), summary(tag.description)]));
-  const commandGroups = $.object().pretty();
-  for (const [group, members] of groups) {
-    const groupCommands = $.object().pretty();
-    for (const [name, definition] of members) {
-      groupCommands.prop(name, $(operation).call(definition));
-    }
-    commandGroups.prop(
-      group,
-      $.object()
-        .pretty()
-        .prop("commands", groupCommands)
-        .prop("description", $.literal(descriptions.get(group) ?? "")),
-    );
-  }
-  plugin.node($.const(plugin.symbol("groups")).export().assign(commandGroups));
-};
-
-export const commands = definePluginConfig<CommandsPlugin["Types"]>({
-  config: { exclude: {} },
-  dependencies: ["@hey-api/sdk"],
-  handler,
-  name: "commands",
-});
+  return (
+    "import {operation} from '../../commands/operation.ts'\nimport * as sdk from './clients.ts'\nexport const groups={" +
+    body +
+    "}\n"
+  );
+}
