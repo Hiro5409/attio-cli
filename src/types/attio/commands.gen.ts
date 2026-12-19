@@ -448,7 +448,7 @@ export const groups = {
           },
           {
             description:
-              "The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).",
             in: "query",
             name: "limit",
             required: false,
@@ -909,6 +909,14 @@ export const groups = {
             required: true,
             type: "string",
           },
+          {
+            description:
+              "How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.",
+            in: "query",
+            name: "multiselect_values",
+            required: false,
+            type: "string",
+          },
         ],
       }),
       "delete-a-record": operation(sdk.deleteV2ObjectsObjectRecordsRecordId, {
@@ -1079,7 +1087,7 @@ export const groups = {
             },
             {
               description:
-                "The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).",
+                "The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).",
               in: "query",
               name: "limit",
               required: false,
@@ -1157,7 +1165,7 @@ export const groups = {
           },
           {
             description:
-              "The maximum number of results to return. The default is `100` and the maximum is `1000`. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "The maximum number of results to return. Must be between 1 and 1000. Defaults to 100. See the [full guide to pagination here](/rest-api/guides/pagination).",
             in: "query",
             name: "limit",
             required: false,
@@ -1251,6 +1259,14 @@ export const groups = {
             in: "query",
             name: "matching_attribute",
             required: true,
+            type: "string",
+          },
+          {
+            description:
+              "How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.",
+            in: "query",
+            name: "multiselect_values",
+            required: false,
             type: "string",
           },
         ],
@@ -1497,6 +1513,14 @@ export const groups = {
             required: true,
             type: "string",
           },
+          {
+            description:
+              "How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.",
+            in: "query",
+            name: "multiselect_values",
+            required: false,
+            type: "string",
+          },
         ],
       }),
       "delete-a-list-entry": operation(sdk.deleteV2ListsListEntriesEntryId, {
@@ -1658,7 +1682,7 @@ export const groups = {
             },
             {
               description:
-                "The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).",
+                "The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).",
               in: "query",
               name: "limit",
               required: false,
@@ -1752,7 +1776,7 @@ export const groups = {
         options: [
           {
             description:
-              "The maximum number of results to return. The default is `10` and the maximum is `50`. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "The maximum number of results to return. Must be between 1 and 50. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
             in: "query",
             name: "limit",
             required: false,
@@ -1851,7 +1875,7 @@ export const groups = {
         options: [
           {
             description:
-              "The maximum number of results to return. Defaults to 500. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "The maximum number of results to return. Must be between 1 and 1000. Defaults to 500. See the [full guide to pagination here](/rest-api/guides/pagination).",
             in: "query",
             name: "limit",
             required: false,
@@ -2007,7 +2031,7 @@ export const groups = {
           },
           {
             description:
-              "The maximum number of results to return. The default is `10` and the maximum is `50`. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "The maximum number of results to return. Must be between 1 and 50. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
             in: "query",
             name: "limit",
             required: false,
@@ -2037,7 +2061,7 @@ export const groups = {
           },
           {
             description:
-              "The maximum number of comments to return. Defaults to `250`, which is also the maximum.",
+              "The maximum number of comments to return. Must be between 1 and 250. Defaults to 250.",
             in: "query",
             name: "limit",
             required: false,
@@ -2434,7 +2458,7 @@ export const groups = {
           },
           {
             description:
-              "The maximum number of results to return. Defaults to 50 with a maximum of 200.",
+              "The maximum number of results to return. Must be between 1 and 200. Defaults to 50.",
             in: "query",
             name: "limit",
             required: false,
@@ -2675,7 +2699,7 @@ export const groups = {
         options: [
           {
             description:
-              "The maximum number of results to return, between 10 and 100, defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "The maximum number of results to return. Must be between 1 and 100. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
             in: "query",
             name: "limit",
             required: false,

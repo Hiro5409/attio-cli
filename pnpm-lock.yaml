@@ -204,9 +204,6 @@ importers:
       '@kubb/plugin-fetch':
         specifier: 6.10.0
         version: 6.10.0(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)
-      '@kubb/plugin-msw':
-        specifier: 6.4.6
-        version: 6.4.6(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))(typescript@7.0.2))(typescript@7.0.2)
       '@kubb/plugin-ts':
         specifier: 6.0.14
         version: 6.0.14(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)
@@ -231,9 +228,6 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
-      valibot:
-        specifier: 1.6.0
-        version: 1.6.0(typescript@7.0.2)
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1)'
@@ -406,27 +400,9 @@ packages:
       '@kubb/plugin-zod':
         optional: true
 
-  '@kubb/plugin-faker@5.6.15':
-    resolution: {integrity: sha512-CO2y93WBLzznfyNEQHx0UMaSNqrUV6mYiaZYjJwBJmreQ+0ecpMRVYVCqIB9DLjo++IOo0EvcIMblnsh3m2Piw==}
-    engines: {node: '>=22.22'}
-    peerDependencies:
-      '@faker-js/faker': ^10.0.0
-    peerDependenciesMeta:
-      '@faker-js/faker':
-        optional: true
-
   '@kubb/plugin-fetch@6.10.0':
     resolution: {integrity: sha512-LZKtd/n6kpg5+MJN+wedvFHzSOXnAtrukDXiHeHCbvd5WlcSlnvvJNp0O0q+uQjLNI9If8upz8OqsKekQSkWiA==}
     engines: {node: '>=22.22'}
-
-  '@kubb/plugin-msw@6.4.6':
-    resolution: {integrity: sha512-E+c73ckOWXWnhTJY2a0VMUYjtr25qMYIQn02W4qA2u+9HBTJBNuL+FOU5mYRGselRBn9EiibSY9FOYgWt6OM1Q==}
-    engines: {node: '>=22.22'}
-    peerDependencies:
-      msw: ^3.0.0
-    peerDependenciesMeta:
-      msw:
-        optional: true
 
   '@kubb/plugin-ts@6.0.14':
     resolution: {integrity: sha512-FOkG5spWuanFUwkORkOAxcCdja8so9nkgdp/K/gRKGQ2YuW9BxY/aRpwKeZTNYOskXiFkB5bs7q76xzfWoI98Q==}
@@ -2163,14 +2139,6 @@ packages:
   until-async@3.0.3:
     resolution: {integrity: sha512-Ix78tBf1shsd8V8zc+msjiUk8Yf6upBuqR9iTgcWTyNFkTPy7hMonnsG/W6jhu53vrNTB0VZHxSNayRHrF+Auw==}
 
-  valibot@1.6.0:
-    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
-    peerDependencies:
-      typescript: '>=5'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
@@ -2483,18 +2451,6 @@ snapshots:
       - '@yuku-toolchain/wasm'
       - typescript
 
-  '@kubb/plugin-faker@5.6.15(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)':
-    dependencies:
-      '@kubb/ast': 5.42.0
-      '@kubb/kit': 5.42.0
-      '@kubb/plugin-ts': 6.0.14(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)
-      '@kubb/renderer-jsx': 5.42.0(@kubb/ast@5.42.0)
-    transitivePeerDependencies:
-      - '@kubb/parser-ts'
-      - '@typescript/typescript6'
-      - '@yuku-toolchain/wasm'
-      - typescript
-
   '@kubb/plugin-fetch@6.10.0(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)':
     dependencies:
       '@kubb/kit': 5.42.0
@@ -2503,22 +2459,6 @@ snapshots:
       - '@kubb/parser-ts'
       - '@kubb/plugin-valibot'
       - '@kubb/plugin-zod'
-      - '@typescript/typescript6'
-      - '@yuku-toolchain/wasm'
-      - typescript
-
-  '@kubb/plugin-msw@6.4.6(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))(typescript@7.0.2))(typescript@7.0.2)':
-    dependencies:
-      '@kubb/ast': 5.42.0
-      '@kubb/kit': 5.42.0
-      '@kubb/plugin-faker': 5.6.15(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)
-      '@kubb/plugin-ts': 6.0.14(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)
-      '@kubb/renderer-jsx': 5.42.0(@kubb/ast@5.42.0)
-    optionalDependencies:
-      msw: 3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))(typescript@7.0.2)
-    transitivePeerDependencies:
-      - '@faker-js/faker'
-      - '@kubb/parser-ts'
       - '@typescript/typescript6'
       - '@yuku-toolchain/wasm'
       - typescript
@@ -3817,10 +3757,6 @@ snapshots:
       vite: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1)'
 
   until-async@3.0.3: {}
-
-  valibot@1.6.0(typescript@7.0.2):
-    optionalDependencies:
-      typescript: 7.0.2
 
   verkit@0.5.0: {}
 

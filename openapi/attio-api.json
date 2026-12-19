@@ -8300,8 +8300,11 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).",
-              "example": 10
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 200,
+              "description": "The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "example": 200
             },
             "required": false,
             "name": "limit",
@@ -15275,7 +15278,7 @@
       },
       "put": {
         "summary": "Upsert a record",
-        "description": "Use this endpoint to create or update people, companies and other records. A matching attribute is used to search for existing records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create record endpoint](/rest-api/endpoint-reference/records/create-a-record).\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nRequired scopes: `record_permission:read-write`, `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Use this endpoint to create or update people, companies and other records. A matching attribute is used to search for existing records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create record endpoint](/rest-api/endpoint-reference/records/create-a-record).\n\nRequired scopes: `record_permission:read-write`, `object_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Records"
         ],
@@ -15306,6 +15309,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -17345,13 +17362,24 @@
                             }
                           },
                           "description": "A record type with an attribute `api_slug` as the key, and an array of value objects as the values."
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
                         "web_url",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -24722,8 +24750,11 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).",
-              "example": 10
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 200,
+              "description": "The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "example": 200
             },
             "required": false,
             "name": "limit",
@@ -28980,8 +29011,11 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. The default is `100` and the maximum is `1000`. See the [full guide to pagination here](/rest-api/guides/pagination).",
-              "example": 10
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 100,
+              "description": "The maximum number of results to return. Must be between 1 and 1000. Defaults to 100. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "example": 100
             },
             "required": false,
             "name": "limit",
@@ -33991,7 +34025,7 @@
       },
       "put": {
         "summary": "Upsert an activity record",
-        "description": "Use this endpoint to create or update an activity record. A matching attribute is used to search for existing activity records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create activity record endpoint](/rest-api/endpoint-reference/activity-records/create-an-activity-record).\n\nIf the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `activity_record:read-write`, `activity_configuration:read`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Use this endpoint to create or update an activity record. A matching attribute is used to search for existing activity records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create activity record endpoint](/rest-api/endpoint-reference/activity-records/create-an-activity-record).\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `activity_record:read-write`, `activity_configuration:read`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Activity records"
         ],
@@ -34029,6 +34063,20 @@
             },
             "required": true,
             "name": "matching_attribute",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
             "in": "query"
           }
         ],
@@ -36056,12 +36104,23 @@
                             }
                           },
                           "description": "A record type with an attribute `api_slug` as the key, and an array of value objects as the values."
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).",
+                          "example": "created"
                         }
                       },
                       "required": [
                         "id",
                         "created_at",
-                        "values"
+                        "values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -49664,7 +49723,7 @@
       },
       "put": {
         "summary": "Upsert a list entry by parent",
-        "description": "Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the \"MULTIPLE_MATCH_RESULTS\" error. When writing to multi-select attributes, all values will be either created or deleted as necessary to match the list of values supplied in the request body.\n\nRequired scopes: `list_entry:read-write`, `list_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the \"MULTIPLE_MATCH_RESULTS\" error.\n\nRequired scopes: `list_entry:read-write`, `list_configuration:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Entries"
         ],
@@ -49686,6 +49745,20 @@
             "required": true,
             "name": "list",
             "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "add"
+              ],
+              "description": "How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.",
+              "example": "add"
+            },
+            "required": false,
+            "name": "multiselect_values",
+            "in": "query"
           }
         ],
         "requestBody": {
@@ -51747,6 +51820,16 @@
                               }
                             ]
                           }
+                        },
+                        "upsert_result": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "updated",
+                            "unchanged"
+                          ],
+                          "description": "Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).",
+                          "example": "created"
                         }
                       },
                       "required": [
@@ -51754,7 +51837,8 @@
                         "parent_record_id",
                         "parent_object",
                         "created_at",
-                        "entry_values"
+                        "entry_values",
+                        "upsert_result"
                       ]
                     }
                   },
@@ -58682,8 +58766,11 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).",
-              "example": 10
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 200,
+              "description": "The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "example": 200
             },
             "required": false,
             "name": "limit",
@@ -63006,7 +63093,10 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. The default is `10` and the maximum is `50`. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "description": "The maximum number of results to return. Must be between 1 and 50. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
               "example": 10
             },
             "required": false,
@@ -63656,8 +63746,11 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. Defaults to 500. See the [full guide to pagination here](/rest-api/guides/pagination).",
-              "example": 10
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 500,
+              "description": "The maximum number of results to return. Must be between 1 and 1000. Defaults to 500. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "example": 500
             },
             "required": false,
             "name": "limit",
@@ -65213,7 +65306,10 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. The default is `10` and the maximum is `50`. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "description": "The maximum number of results to return. Must be between 1 and 50. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
               "example": 10
             },
             "required": false,
@@ -65285,7 +65381,10 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of comments to return. Defaults to `250`, which is also the maximum.",
+              "minimum": 1,
+              "maximum": 250,
+              "default": 250,
+              "description": "The maximum number of comments to return. Must be between 1 and 250. Defaults to 250.",
               "example": 250
             },
             "required": false,
@@ -67941,7 +68040,10 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return. Defaults to 50 with a maximum of 200.",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50,
+              "description": "The maximum number of results to return. Must be between 1 and 200. Defaults to 50.",
               "example": 50
             },
             "required": false,
@@ -69093,7 +69195,7 @@
     "/v2/files": {
       "get": {
         "summary": "List files",
-        "description": "Lists internal files, externally connected files and folders for a specific record. Use the `object` and `record_id` query parameters to specify the record. Optional query parameters may be provided to filter results by storage provider or parent folder.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `object_configuration:read`, `record_permission:read`, `file:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Lists internal files, externally connected files and folders for a specific record. Use the `object` and `record_id` query parameters to specify the record. Optional query parameters may be provided to filter results by storage provider or parent folder.\n\nRequired scopes: `object_configuration:read`, `record_permission:read`, `file:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Files"
         ],
@@ -69106,11 +69208,6 @@
             ]
           }
         ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        },
         "parameters": [
           {
             "schema": {
@@ -69244,7 +69341,7 @@
       },
       "post": {
         "summary": "Create a folder",
-        "description": "Creates a native folder entry or a connected file/folder entry on an object record.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Creates a native folder entry or a connected file/folder entry on an object record.\n\nRequired scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Files"
         ],
@@ -69257,11 +69354,6 @@
             ]
           }
         ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        },
         "requestBody": {
           "required": true,
           "content": {
@@ -69474,7 +69566,7 @@
     "/v2/files/upload": {
       "post": {
         "summary": "Upload a file",
-        "description": "Uploads a file to native Attio storage for a record. Send multipart/form-data with a single binary field named `file` together with the body fields `object`, `record_id`, and optional `parent_folder_id`. Maximum file size is 50 MB.\n\nThis endpoint is rate limited to 1 request per second.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Uploads a file to native Attio storage for a record. Send multipart/form-data with a single binary field named `file` together with the body fields `object`, `record_id`, and optional `parent_folder_id`. Maximum file size is 50 MB.\n\nThis endpoint is rate limited to 1 request per second.\n\nRequired scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Files"
         ],
@@ -69487,11 +69579,6 @@
             ]
           }
         ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        },
         "requestBody": {
           "required": true,
           "content": {
@@ -69607,7 +69694,7 @@
     "/v2/files/{file_id}": {
       "get": {
         "summary": "Get a file",
-        "description": "Get a single file entry by ID.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `file:read`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Get a single file entry by ID.\n\nRequired scopes: `file:read`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Files"
         ],
@@ -69620,11 +69707,6 @@
             ]
           }
         ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        },
         "parameters": [
           {
             "schema": {
@@ -69732,7 +69814,7 @@
       },
       "delete": {
         "summary": "Delete a file",
-        "description": "Delete a single file by ID. Deleting a folder will delete all of its descendants.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Delete a single file by ID. Deleting a folder will delete all of its descendants.\n\nRequired scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Files"
         ],
@@ -69745,11 +69827,6 @@
             ]
           }
         ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        },
         "parameters": [
           {
             "schema": {
@@ -69821,7 +69898,7 @@
     "/v2/files/{file_id}/download": {
       "get": {
         "summary": "Download a file",
-        "description": "Downloads a file by redirecting to a signed URL.\n\nThis endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.\n\nRequired scopes: `object_configuration:read`, `record_permission:read`, `file:read`.\n\nSupported token levels: `workspace`, `user`.",
+        "description": "Downloads a file by redirecting to a signed URL.\n\nRequired scopes: `object_configuration:read`, `record_permission:read`, `file:read`.\n\nSupported token levels: `workspace`, `user`.",
         "tags": [
           "Files"
         ],
@@ -69834,11 +69911,6 @@
             ]
           }
         ],
-        "x-mint": {
-          "metadata": {
-            "tag": "BETA"
-          }
-        },
         "parameters": [
           {
             "schema": {
@@ -69883,7 +69955,10 @@
           {
             "schema": {
               "type": "integer",
-              "description": "The maximum number of results to return, between 10 and 100, defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "description": "The maximum number of results to return. Must be between 1 and 100. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).",
               "example": 10
             },
             "required": false,
@@ -69941,6 +70016,11 @@
                                     "comment.resolved",
                                     "comment.unresolved",
                                     "comment.deleted",
+                                    "file.created",
+                                    "file.updated",
+                                    "file.linked",
+                                    "file.unlinked",
+                                    "file.deleted",
                                     "list.created",
                                     "list.updated",
                                     "list.deleted",
@@ -70216,6 +70296,11 @@
                                 "comment.resolved",
                                 "comment.unresolved",
                                 "comment.deleted",
+                                "file.created",
+                                "file.updated",
+                                "file.linked",
+                                "file.unlinked",
+                                "file.deleted",
                                 "list.created",
                                 "list.updated",
                                 "list.deleted",
@@ -70437,6 +70522,11 @@
                                   "comment.resolved",
                                   "comment.unresolved",
                                   "comment.deleted",
+                                  "file.created",
+                                  "file.updated",
+                                  "file.linked",
+                                  "file.unlinked",
+                                  "file.deleted",
                                   "list.created",
                                   "list.updated",
                                   "list.deleted",
@@ -70813,6 +70903,11 @@
                                   "comment.resolved",
                                   "comment.unresolved",
                                   "comment.deleted",
+                                  "file.created",
+                                  "file.updated",
+                                  "file.linked",
+                                  "file.unlinked",
+                                  "file.deleted",
                                   "list.created",
                                   "list.updated",
                                   "list.deleted",
@@ -71140,6 +71235,11 @@
                                 "comment.resolved",
                                 "comment.unresolved",
                                 "comment.deleted",
+                                "file.created",
+                                "file.updated",
+                                "file.linked",
+                                "file.unlinked",
+                                "file.deleted",
                                 "list.created",
                                 "list.updated",
                                 "list.deleted",
@@ -71357,6 +71457,11 @@
                                   "comment.resolved",
                                   "comment.unresolved",
                                   "comment.deleted",
+                                  "file.created",
+                                  "file.updated",
+                                  "file.linked",
+                                  "file.unlinked",
+                                  "file.deleted",
                                   "list.created",
                                   "list.updated",
                                   "list.deleted",

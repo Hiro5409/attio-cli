@@ -940,7 +940,6 @@ export function postV2ObjectsObjectRecords<ThrowOnError extends boolean = true>(
 /**
  * `PUT /v2/objects/{object}/records`
  * @description Use this endpoint to create or update people, companies and other records. A matching attribute is used to search for existing records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create record endpoint](/rest-api/endpoint-reference/records/create-a-record).
- * If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.
  * Required scopes: `record_permission:read-write`, `object_configuration:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary Upsert a record
@@ -1321,7 +1320,6 @@ export function postV2ActivitiesActivityRecords<ThrowOnError extends boolean = t
 /**
  * `PUT /v2/activities/{activity}/records`
  * @description Use this endpoint to create or update an activity record. A matching attribute is used to search for existing activity records. If a record is found with the same value for the matching attribute, that record will be updated. If no record with the same value for the matching attribute is found, a new record will be created instead. If you would like to avoid matching, please use the [Create activity record endpoint](/rest-api/endpoint-reference/activity-records/create-an-activity-record).
- * If the matching attribute is a multiselect attribute, new values will be added and existing values will not be deleted. For any other multiselect attribute, all values will be either created or deleted as necessary to match the list of supplied values.
  * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  * Required scopes: `activity_record:read-write`, `activity_configuration:read`, `object_configuration:read`, `record_permission:read`.
  * Supported token levels: `workspace`, `user`.
@@ -1801,7 +1799,7 @@ export function postV2ListsListEntries<ThrowOnError extends boolean = true>(
 
 /**
  * `PUT /v2/lists/{list}/entries`
- * @description Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the "MULTIPLE_MATCH_RESULTS" error. When writing to multi-select attributes, all values will be either created or deleted as necessary to match the list of values supplied in the request body.
+ * @description Use this endpoint to create or update a list entry for a given parent record. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. If there are multiple entries with the same parent record, this endpoint with return the "MULTIPLE_MATCH_RESULTS" error.
  * Required scopes: `list_entry:read-write`, `list_configuration:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary Upsert a list entry by parent
@@ -2929,7 +2927,6 @@ export function getV2MeetingsMeetingIdCallRecordingsCallRecordingIdTranscript<
 /**
  * `GET /v2/files`
  * @description Lists internal files, externally connected files and folders for a specific record. Use the `object` and `record_id` query parameters to specify the record. Optional query parameters may be provided to filter results by storage provider or parent folder.
- * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  * Required scopes: `object_configuration:read`, `record_permission:read`, `file:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary List files
@@ -2958,7 +2955,6 @@ export function getV2Files<ThrowOnError extends boolean = true>(
 /**
  * `POST /v2/files`
  * @description Creates a native folder entry or a connected file/folder entry on an object record.
- * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  * Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary Create a folder
@@ -2989,7 +2985,6 @@ export function postV2Files<ThrowOnError extends boolean = true>(
  * `POST /v2/files/upload`
  * @description Uploads a file to native Attio storage for a record. Send multipart/form-data with a single binary field named `file` together with the body fields `object`, `record_id`, and optional `parent_folder_id`. Maximum file size is 50 MB.
  * This endpoint is rate limited to 1 request per second.
- * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  * Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary Upload a file
@@ -3019,7 +3014,6 @@ export function postV2FilesUpload<ThrowOnError extends boolean = true>(
 /**
  * `GET /v2/files/{file_id}`
  * @description Get a single file entry by ID.
- * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  * Required scopes: `file:read`, `object_configuration:read`, `record_permission:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary Get a file
@@ -3048,7 +3042,6 @@ export function getV2FilesFileId<ThrowOnError extends boolean = true>(
 /**
  * `DELETE /v2/files/{file_id}`
  * @description Delete a single file by ID. Deleting a folder will delete all of its descendants.
- * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  * Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary Delete a file
@@ -3077,7 +3070,6 @@ export function deleteV2FilesFileId<ThrowOnError extends boolean = true>(
 /**
  * `GET /v2/files/{file_id}/download`
  * @description Downloads a file by redirecting to a signed URL.
- * This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users.
  * Required scopes: `object_configuration:read`, `record_permission:read`, `file:read`.
  * Supported token levels: `workspace`, `user`.
  * @summary Download a file

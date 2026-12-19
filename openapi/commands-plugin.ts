@@ -3,61 +3,21 @@ import { join } from "node:path";
 
 import { ast, defineExtension, getResolver, operationKey } from "kubb/kit";
 import { sample } from "openapi-sampler";
-import * as v from "valibot";
 
-const BodySchema = v.custom<Parameters<typeof sample>[0]>(
-  (input) => typeof input === "object" && input !== null,
-);
+// The sampler needs the original JSON Schema and the document that owns its references.
+type SourceOperation = {
+  summary: string;
+  requestBody?: { content: Record<string, { schema: object }> };
+};
+type Document = { paths: Record<string, Record<string, SourceOperation>> };
 
-/** What the generator reads from the schema itself; the rest is kept for resolving references. */
-const Spec = v.looseObject({
-  paths: v.record(
-    v.string(),
-    v.record(
-      v.string(),
-      v.object({
-        tags: v.strictTuple([v.string()]),
-        summary: v.string(),
-        responses: v.record(
-          v.string(),
-          v.object({ content: v.optional(v.record(v.string(), v.unknown())) }),
-        ),
-        parameters: v.optional(
-          v.array(
-            v.object({
-              name: v.string(),
-              description: v.optional(v.string()),
-              in: v.picklist(["path", "query"]),
-              required: v.optional(v.boolean()),
-              schema: v.object({
-                description: v.optional(v.string()),
-                example: v.optional(v.unknown()),
-                type: v.union([v.string(), v.array(v.string())]),
-              }),
-            }),
-          ),
-        ),
-        requestBody: v.optional(
-          v.object({
-            required: v.optional(v.boolean()),
-            content: v.object({
-              "application/json": v.optional(
-                v.object({
-                  example: v.optional(v.unknown()),
-                  examples: v.optional(v.record(v.string(), v.object({ value: v.unknown() }))),
-                  schema: BodySchema,
-                }),
-              ),
-            }),
-          }),
-        ),
-      }),
-    ),
-  ),
-  tags: v.optional(v.array(v.object({ description: v.optional(v.string()), name: v.string() }))),
-});
+const kebab = (text: string) =>
+  text
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
-export function commands() {
+export function commands(spec: Document) {
   return defineExtension({
     kind: "plugin",
     meta: { name: "attio-commands" },
@@ -65,20 +25,53 @@ export function commands() {
     hooks: {
       async "kubb:plugin:visit:end"(ctx) {
         const resolver = getResolver("plugin-fetch");
-        const symbols = new Map<string, string>();
-        for (const node of ctx.operations) {
-          assert(node.method, node.operationId);
-          const key = node.method.toUpperCase() + " " + node.path;
-          assert(!symbols.has(key), "Duplicate operation: " + key);
-          symbols.set(
-            key,
-            resolver.resolveName({
-              key: operationKey(node),
-              name: resolver.name(node.operationId),
-            }),
-          );
+        // Downloads redirect and uploads require multipart data. The CLI exchanges JSON.
+        const skip = new Set(["GET /v2/files/{file_id}/download", "POST /v2/files/upload"]);
+        const groups = new Map<string, Map<string, string>>();
+        const tags = new Map<string, string>();
+        for (const tag of ctx.meta.tags ?? []) {
+          const text = (tag.description ?? "").replaceAll(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+          tags.set(kebab(tag.name), text.match(/^.*?\.(?=\s+[A-Z]|\s*$)/)?.[0] ?? text);
         }
-        const source = render(v.parse(Spec, ctx.config.input), symbols);
+
+        // Keep the schema's path order, with commands for each path ordered by method.
+        for (const operations of Map.groupBy(ctx.operations, (op) => op.path).values()) {
+          for (const op of operations.sort((a, b) =>
+            String(a.method).localeCompare(String(b.method)),
+          )) {
+            assert(op.method, op.operationId);
+            const key = op.method + " " + op.path;
+            if (skip.delete(key)) continue;
+            const [tag] = op.tags;
+            assert(
+              tag && op.tags.length === 1 && op.summary,
+              key + " needs one tag and a summary.",
+            );
+            const responses = op.responses.filter((r) => /^[123]/.test(String(r.statusCode)));
+            assert(
+              responses.length &&
+                responses.every(
+                  (r) =>
+                    String(r.statusCode).startsWith("2") &&
+                    (r.content ?? []).every((m) => m.contentType === "application/json"),
+                ),
+              key + " needs a JSON or empty success response.",
+            );
+            const group = kebab(tag);
+            const name = kebab(op.summary);
+            const call = resolver.resolveName({
+              key: operationKey(op),
+              name: resolver.name(op.operationId),
+            });
+            const data = commandDetails(op, spec, key);
+            const members = groups.get(group) ?? new Map<string, string>();
+            assert(!members.has(name), key + " repeats " + group + " " + name);
+            members.set(name, "operation(sdk." + call + "," + JSON.stringify(data) + ")");
+            groups.set(group, members);
+          }
+        }
+        assert.equal(skip.size, 0, "Unknown exclusions: " + [...skip].join(", "));
+        const source = render(groups, tags);
         const { factory } = ast;
         const baseName = "commands.gen.ts";
         await ctx.addFile(
@@ -95,92 +88,57 @@ export function commands() {
   })();
 }
 
-function render(spec: v.InferOutput<typeof Spec>, symbols: ReadonlyMap<string, string>) {
-  // Downloads redirect and uploads require multipart data. The CLI exchanges JSON.
-  const skip = new Set(["GET /v2/files/{file_id}/download", "POST /v2/files/upload"]);
-  const kebab = (s: string) =>
-    s
-      .toLowerCase()
-      .replaceAll(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-  const groups = new Map<string, Map<string, string>>();
-  const tags = new Map<string, string>();
-  for (const tag of spec.tags ?? []) {
-    const text = (tag.description ?? "").replaceAll(/\[([^\]]+)\]\([^)]*\)/g, "$1");
-    tags.set(kebab(tag.name), text.match(/^.*?\.(?=\s+[A-Z]|\s*$)/)?.[0] ?? text);
-  }
-  for (const [path, item] of Object.entries(spec.paths))
-    for (const [method, op] of Object.entries(item).sort(([a], [b]) => a.localeCompare(b))) {
-      const key = method.toUpperCase() + " " + path;
-      if (skip.delete(key)) continue;
+function commandDetails(op: ast.HttpOperationNode, spec: Document, key: string) {
+  const params = op.parameters.toSorted((a, b) => a.in.localeCompare(b.in));
+  const names = new Set(["body", "profile", "version", "help"]);
+  const options = params.map((p) => {
+    const type = p.schema.primitive;
+    const flag = p.name.replaceAll("_", "-");
+    assert(
+      !names.has(flag) &&
+        (p.in === "path" || p.in === "query") &&
+        (type === "integer" || type === "string" || type === "boolean"),
+      key + " cannot expose parameter " + p.name + " as a CLI option.",
+    );
+    names.add(flag);
+    return {
+      description: p.schema.description ?? "",
+      in: p.in,
+      name: p.name,
+      required: p.required,
+      type,
+    };
+  });
+  const example = params
+    .filter((p) => p.required)
+    .flatMap((p) => [
+      "--" + p.name.replaceAll("_", "-"),
+      String(p.schema.examples?.[0] ?? "<" + p.name + ">"),
+    ]);
 
-      assert(op.summary, `${key} needs a summary to name its command.`);
-      const ok = Object.entries(op.responses).filter(([status]) => /^[123]/.test(status));
-      assert(
-        ok.length &&
-          ok.every(
-            ([status, r]) =>
-              status.startsWith("2") &&
-              Object.keys(r.content ?? {}).every((m) => m === "application/json"),
-          ),
-        `${key} needs a JSON or empty success response.`,
-      );
-      const group = kebab(op.tags[0]);
-      const name = kebab(op.summary);
-      const call = symbols.get(key);
-      assert(call, `No Fetch client for ${key}`);
-      const params = (op.parameters ?? []).sort((a, b) => a.in.localeCompare(b.in));
-      const names = new Set(["body", "profile", "version", "help"]);
-      const options = params.map((p) => {
-        const type = [p.schema.type].flat().filter((t) => t !== "null");
-        assert(
-          !names.has(p.name) &&
-            type.length === 1 &&
-            type[0] !== undefined &&
-            ["string", "integer", "boolean"].includes(type[0]),
-          `${key} cannot expose ${p.in} parameter "${p.name}" as a CLI option.`,
-        );
-        names.add(p.name);
-        return {
-          description: p.description ?? p.schema.description ?? "",
-          in: p.in,
-          name: p.name,
-          required: p.required ?? false,
-          type: type[0],
-        };
-      });
-      const example = params
-        .filter((p) => p.required)
-        .flatMap((p) => [
-          "--" + p.name.replaceAll("_", "-"),
-          String(p.schema.example ?? "<" + p.name + ">"),
-        ]);
-      const media = op.requestBody?.content["application/json"];
-      if (op.requestBody) assert(media, `${key} requires a JSON request body.`);
-      if (media) {
-        const provided =
-          media.example !== undefined
-            ? media.example
-            : Object.values(media.examples ?? {})[0]?.value;
-        example.push(
-          "--body",
-          JSON.stringify(
-            provided === undefined ? sample(media.schema, { skipReadOnly: true }, spec) : provided,
-          ),
-        );
-      }
-      const data = {
-        body: media ? (op.requestBody?.required ? "required" : "optional") : "none",
-        description: op.summary,
-        example,
-        options,
-      };
-      const members = groups.get(group) ?? new Map<string, string>();
-      assert(!members.has(name), key + " repeats " + group + " " + name);
-      members.set(name, "operation(sdk." + call + "," + JSON.stringify(data) + ")");
-      groups.set(group, members);
-    }
-  assert.equal(skip.size, 0, "Unknown exclusions: " + [...skip].join(", "));
+  if (op.requestBody) {
+    const media = op.requestBody.content?.find((m) => m.contentType === "application/json");
+    const schema =
+      spec.paths[op.path]?.[op.method.toLowerCase()]?.requestBody?.content["application/json"]
+        ?.schema;
+    assert(media && schema, key + " requires a JSON request body.");
+    const provided = media.examples?.[0]?.value;
+    example.push(
+      "--body",
+      JSON.stringify(
+        provided === undefined ? sample(schema, { skipReadOnly: true }, spec) : provided,
+      ),
+    );
+  }
+  return {
+    body: op.requestBody ? (op.requestBody.required ? "required" : "optional") : "none",
+    description: op.summary,
+    example,
+    options,
+  };
+}
+
+function render(groups: Map<string, Map<string, string>>, tags: Map<string, string>) {
   const fields = (map: ReadonlyMap<string, string>) =>
     Array.from(map, ([name, value]) => JSON.stringify(name) + ":" + value).join(",\n");
   const body = fields(

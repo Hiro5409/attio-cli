@@ -5373,8 +5373,11 @@ export type GetV2TargetIdentifierAttributesPath = {
 
 export type GetV2TargetIdentifierAttributesQuery = {
   /**
-   * @description The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).
-   * @example 10
+   * @description The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 1000
+   * @default 200
+   * @example 200
    */
   limit?: number;
   /**
@@ -9986,12 +9989,25 @@ export type PutV2ObjectsObjectRecordsPath = {
   object: string;
 };
 
+export const putV2ObjectsObjectRecordsMultiselectValuesEnum = {
+  replace: "replace",
+  add: "add",
+} as const;
+
+export type PutV2ObjectsObjectRecordsMultiselectValuesEnumKey =
+  (typeof putV2ObjectsObjectRecordsMultiselectValuesEnum)[keyof typeof putV2ObjectsObjectRecordsMultiselectValuesEnum];
+
 export type PutV2ObjectsObjectRecordsQuery = {
   /**
    * @description The ID or slug of the attribute to use to check if a record already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. We recommend a unique attribute, such as a domain, an email address or an ID from your own system.
    * @example 41252299-f8c7-4b5e-99c9-4ff8321d2f96
    */
   matching_attribute: string;
+  /**
+   * @description How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.
+   * @example add
+   */
+  multiselect_values?: PutV2ObjectsObjectRecordsMultiselectValuesEnumKey;
 };
 
 export const typeEnum37 = {
@@ -10742,6 +10758,15 @@ export const typeEnum54 = {
 } as const;
 
 export type TypeEnum54Key = (typeof typeEnum54)[keyof typeof typeEnum54];
+
+export const putV2ObjectsObjectRecordsStatus200DataUpsertResultEnum = {
+  created: "created",
+  updated: "updated",
+  unchanged: "unchanged",
+} as const;
+
+export type PutV2ObjectsObjectRecordsStatus200DataUpsertResultEnumKey =
+  (typeof putV2ObjectsObjectRecordsStatus200DataUpsertResultEnum)[keyof typeof putV2ObjectsObjectRecordsStatus200DataUpsertResultEnum];
 
 export type PutV2ObjectsObjectRecordsStatus200 = {
   data: {
@@ -11585,6 +11610,11 @@ export type PutV2ObjectsObjectRecordsStatus200 = {
           }
       )[];
     };
+    /**
+     * @description Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).
+     * @example created
+     */
+    upsert_result: PutV2ObjectsObjectRecordsStatus200DataUpsertResultEnumKey;
   };
 };
 
@@ -16865,8 +16895,11 @@ export type GetV2ObjectsObjectRecordsRecordIdAttributesAttributeValuesQuery = {
    */
   show_historic?: boolean;
   /**
-   * @description The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).
-   * @example 10
+   * @description The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 1000
+   * @default 200
+   * @example 200
    */
   limit?: number;
   /**
@@ -20254,8 +20287,11 @@ export type GetV2ObjectsObjectRecordsRecordIdEntriesPath = {
 
 export type GetV2ObjectsObjectRecordsRecordIdEntriesQuery = {
   /**
-   * @description The maximum number of results to return. The default is `100` and the maximum is `1000`. See the [full guide to pagination here](/rest-api/guides/pagination).
-   * @example 10
+   * @description The maximum number of results to return. Must be between 1 and 1000. Defaults to 100. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 1000
+   * @default 100
+   * @example 100
    */
   limit?: number;
   /**
@@ -23916,12 +23952,25 @@ export type PutV2ActivitiesActivityRecordsPath = {
   activity: string;
 };
 
+export const putV2ActivitiesActivityRecordsMultiselectValuesEnum = {
+  replace: "replace",
+  add: "add",
+} as const;
+
+export type PutV2ActivitiesActivityRecordsMultiselectValuesEnumKey =
+  (typeof putV2ActivitiesActivityRecordsMultiselectValuesEnum)[keyof typeof putV2ActivitiesActivityRecordsMultiselectValuesEnum];
+
 export type PutV2ActivitiesActivityRecordsQuery = {
   /**
    * @description The ID or slug of the attribute to use to check if an activity record already exists. The attribute does not have to be unique, but a value that matches more than one record is rejected. We recommend a unique attribute, such as a domain, an email address or an ID from your own system.
    * @example 41252299-f8c7-4b5e-99c9-4ff8321d2f96
    */
   matching_attribute: string;
+  /**
+   * @description How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.
+   * @example add
+   */
+  multiselect_values?: PutV2ActivitiesActivityRecordsMultiselectValuesEnumKey;
 };
 
 export const typeEnum145 = {
@@ -24672,6 +24721,15 @@ export const typeEnum162 = {
 } as const;
 
 export type TypeEnum162Key = (typeof typeEnum162)[keyof typeof typeEnum162];
+
+export const putV2ActivitiesActivityRecordsStatus200DataUpsertResultEnum = {
+  created: "created",
+  updated: "updated",
+  unchanged: "unchanged",
+} as const;
+
+export type PutV2ActivitiesActivityRecordsStatus200DataUpsertResultEnumKey =
+  (typeof putV2ActivitiesActivityRecordsStatus200DataUpsertResultEnum)[keyof typeof putV2ActivitiesActivityRecordsStatus200DataUpsertResultEnum];
 
 export type PutV2ActivitiesActivityRecordsStatus200 = {
   data: {
@@ -25508,6 +25566,11 @@ export type PutV2ActivitiesActivityRecordsStatus200 = {
           }
       )[];
     };
+    /**
+     * @description Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).
+     * @example created
+     */
+    upsert_result: PutV2ActivitiesActivityRecordsStatus200DataUpsertResultEnumKey;
   };
 };
 
@@ -34989,6 +35052,22 @@ export type PutV2ListsListEntriesPath = {
   list: string;
 };
 
+export const putV2ListsListEntriesMultiselectValuesEnum = {
+  replace: "replace",
+  add: "add",
+} as const;
+
+export type PutV2ListsListEntriesMultiselectValuesEnumKey =
+  (typeof putV2ListsListEntriesMultiselectValuesEnum)[keyof typeof putV2ListsListEntriesMultiselectValuesEnum];
+
+export type PutV2ListsListEntriesQuery = {
+  /**
+   * @description How to write values to multiselect attributes when an existing resource is updated. `replace` (the default) creates or deletes values as necessary to match the list of supplied values. `add` creates the supplied values that do not already exist and keeps all existing values. With `add`, an empty list does not remove values. Both options give the same result when a new resource is created.
+   * @example add
+   */
+  multiselect_values?: PutV2ListsListEntriesMultiselectValuesEnumKey;
+};
+
 export const typeEnum263 = {
   "api-token": "api-token",
   "workspace-member": "workspace-member",
@@ -35737,6 +35816,15 @@ export const typeEnum280 = {
 } as const;
 
 export type TypeEnum280Key = (typeof typeEnum280)[keyof typeof typeEnum280];
+
+export const putV2ListsListEntriesStatus200DataUpsertResultEnum = {
+  created: "created",
+  updated: "updated",
+  unchanged: "unchanged",
+} as const;
+
+export type PutV2ListsListEntriesStatus200DataUpsertResultEnumKey =
+  (typeof putV2ListsListEntriesStatus200DataUpsertResultEnum)[keyof typeof putV2ListsListEntriesStatus200DataUpsertResultEnum];
 
 export type PutV2ListsListEntriesStatus200 = {
   data: {
@@ -36586,6 +36674,11 @@ export type PutV2ListsListEntriesStatus200 = {
           }
       )[];
     };
+    /**
+     * @description Whether the upsert created a new resource (`created`), updated an existing one (`updated`), or matched an existing one that already had the supplied values (`unchanged`).
+     * @example created
+     */
+    upsert_result: PutV2ListsListEntriesStatus200DataUpsertResultEnumKey;
   };
 };
 
@@ -36646,7 +36739,7 @@ export type PutV2ListsListEntriesBody = {
 export type PutV2ListsListEntriesOptions = {
   body: PutV2ListsListEntriesBody;
   path: PutV2ListsListEntriesPath;
-  query?: never;
+  query?: PutV2ListsListEntriesQuery;
   headers?: never;
 };
 
@@ -41735,8 +41828,11 @@ export type GetV2ListsListEntriesEntryIdAttributesAttributeValuesQuery = {
    */
   show_historic?: boolean;
   /**
-   * @description The maximum number of results to return. See the [full guide to pagination here](/rest-api/guides/pagination).
-   * @example 10
+   * @description The maximum number of results to return. Must be between 1 and 1000. Defaults to 200. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 1000
+   * @default 200
+   * @example 200
    */
   limit?: number;
   /**
@@ -45153,7 +45249,10 @@ export type GetV2WorkspaceMembersWorkspaceMemberIdResponse =
 
 export type GetV2NotesQuery = {
   /**
-   * @description The maximum number of results to return. The default is `10` and the maximum is `50`. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @description The maximum number of results to return. Must be between 1 and 50. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 50
+   * @default 10
    * @example 10
    */
   limit?: number;
@@ -45516,8 +45615,11 @@ export type GetV2TasksSortEnumKey = (typeof getV2TasksSortEnum)[keyof typeof get
 
 export type GetV2TasksQuery = {
   /**
-   * @description The maximum number of results to return. Defaults to 500. See the [full guide to pagination here](/rest-api/guides/pagination).
-   * @example 10
+   * @description The maximum number of results to return. Must be between 1 and 1000. Defaults to 500. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 1000
+   * @default 500
+   * @example 500
    */
   limit?: number;
   /**
@@ -46528,7 +46630,10 @@ export type GetV2ThreadsQuery = {
    */
   list?: string;
   /**
-   * @description The maximum number of results to return. The default is `10` and the maximum is `50`. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @description The maximum number of results to return. Must be between 1 and 50. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 50
+   * @default 10
    * @example 10
    */
   limit?: number;
@@ -46571,7 +46676,10 @@ export type GetV2ThreadsThreadIdPath = {
 
 export type GetV2ThreadsThreadIdQuery = {
   /**
-   * @description The maximum number of comments to return. Defaults to `250`, which is also the maximum.
+   * @description The maximum number of comments to return. Must be between 1 and 250. Defaults to 250.
+   * @minimum 1
+   * @maximum 250
+   * @default 250
    * @example 250
    */
   limit?: number;
@@ -47744,7 +47852,10 @@ export type GetV2MeetingsMeetingIdCallRecordingsPath = {
 
 export type GetV2MeetingsMeetingIdCallRecordingsQuery = {
   /**
-   * @description The maximum number of results to return. Defaults to 50 with a maximum of 200.
+   * @description The maximum number of results to return. Must be between 1 and 200. Defaults to 50.
+   * @minimum 1
+   * @maximum 200
+   * @default 50
    * @example 50
    */
   limit?: number;
@@ -48768,7 +48879,10 @@ export type GetV2FilesFileIdDownloadResponse = GetV2FilesFileIdDownloadStatus302
 
 export type GetV2WebhooksQuery = {
   /**
-   * @description The maximum number of results to return, between 10 and 100, defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @description The maximum number of results to return. Must be between 1 and 100. Defaults to 10. See the [full guide to pagination here](/rest-api/guides/pagination).
+   * @minimum 1
+   * @maximum 100
+   * @default 10
    * @example 10
    */
   limit?: number;
@@ -48792,6 +48906,11 @@ export const getV2WebhooksStatus200DataSubscriptionsEventTypeEnum = {
   "comment.resolved": "comment.resolved",
   "comment.unresolved": "comment.unresolved",
   "comment.deleted": "comment.deleted",
+  "file.created": "file.created",
+  "file.updated": "file.updated",
+  "file.linked": "file.linked",
+  "file.unlinked": "file.unlinked",
+  "file.deleted": "file.deleted",
   "list.created": "list.created",
   "list.updated": "list.updated",
   "list.deleted": "list.deleted",
@@ -48943,6 +49062,11 @@ export const postV2WebhooksStatus200DataSubscriptionsEventTypeEnum = {
   "comment.resolved": "comment.resolved",
   "comment.unresolved": "comment.unresolved",
   "comment.deleted": "comment.deleted",
+  "file.created": "file.created",
+  "file.updated": "file.updated",
+  "file.linked": "file.linked",
+  "file.unlinked": "file.unlinked",
+  "file.deleted": "file.deleted",
   "list.created": "list.created",
   "list.updated": "list.updated",
   "list.deleted": "list.deleted",
@@ -49103,6 +49227,11 @@ export const postV2WebhooksRequestDataSubscriptionsEventTypeEnum = {
   "comment.resolved": "comment.resolved",
   "comment.unresolved": "comment.unresolved",
   "comment.deleted": "comment.deleted",
+  "file.created": "file.created",
+  "file.updated": "file.updated",
+  "file.linked": "file.linked",
+  "file.unlinked": "file.unlinked",
+  "file.deleted": "file.deleted",
   "list.created": "list.created",
   "list.updated": "list.updated",
   "list.deleted": "list.deleted",
@@ -49231,6 +49360,11 @@ export const getV2WebhooksWebhookIdStatus200DataSubscriptionsEventTypeEnum = {
   "comment.resolved": "comment.resolved",
   "comment.unresolved": "comment.unresolved",
   "comment.deleted": "comment.deleted",
+  "file.created": "file.created",
+  "file.updated": "file.updated",
+  "file.linked": "file.linked",
+  "file.unlinked": "file.unlinked",
+  "file.deleted": "file.deleted",
   "list.created": "list.created",
   "list.updated": "list.updated",
   "list.deleted": "list.deleted",
@@ -49403,6 +49537,11 @@ export const patchV2WebhooksWebhookIdStatus200DataSubscriptionsEventTypeEnum = {
   "comment.resolved": "comment.resolved",
   "comment.unresolved": "comment.unresolved",
   "comment.deleted": "comment.deleted",
+  "file.created": "file.created",
+  "file.updated": "file.updated",
+  "file.linked": "file.linked",
+  "file.unlinked": "file.unlinked",
+  "file.deleted": "file.deleted",
   "list.created": "list.created",
   "list.updated": "list.updated",
   "list.deleted": "list.deleted",
@@ -49558,6 +49697,11 @@ export const patchV2WebhooksWebhookIdRequestDataSubscriptionsEventTypeEnum = {
   "comment.resolved": "comment.resolved",
   "comment.unresolved": "comment.unresolved",
   "comment.deleted": "comment.deleted",
+  "file.created": "file.created",
+  "file.updated": "file.updated",
+  "file.linked": "file.linked",
+  "file.unlinked": "file.unlinked",
+  "file.deleted": "file.deleted",
   "list.created": "list.created",
   "list.updated": "list.updated",
   "list.deleted": "list.deleted",
