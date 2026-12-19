@@ -200,13 +200,7 @@ importers:
       gunshi:
         specifier: 1.0.0-rc.13
         version: 1.0.0-rc.13
-      ky:
-        specifier: ^2.2.0
-        version: 2.3.0
     devDependencies:
-      '@kubb/ast':
-        specifier: 5.42.0
-        version: 5.42.0
       '@kubb/plugin-fetch':
         specifier: 6.10.0
         version: 6.10.0(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.0.2)
@@ -1741,10 +1735,6 @@ packages:
     resolution: {integrity: sha512-K7NckFmyXq4zghWm7vCpvggQugtfg+736lgwUHYQk+/zWMpja1781sNGMZbK/v3bhXxucHh3bhQaryb13aoFyA==}
     engines: {node: '>=22.22'}
     hasBin: true
-
-  ky@2.3.0:
-    resolution: {integrity: sha512-xHHet508jUmMN2J7v50YZLirF6+exNSm9EfBWZ3mDyO3bEhV6c77AWKws51SX7VIElm8UHU5TvDZCQ3mTnScIw==}
-    engines: {node: '>=22'}
 
   leven@3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==}
@@ -3426,8 +3416,6 @@ snapshots:
       - unloader
       - vite
       - webpack
-
-  ky@2.3.0: {}
 
   leven@3.1.0: {}
 

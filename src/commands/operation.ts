@@ -35,18 +35,16 @@ export type Operation = OperationDetails & {
  * type, and Attio is what validates it.
  */
 export function operation(
-  definition: OperationDetails & {
-    // `never` admits every SDK function, whatever options it declares.
-    call: (options: never) => Promise<{ data: unknown }>;
-  },
+  // `never` admits every SDK function, whatever options it declares.
+  call: (options: never) => Promise<{ data: unknown }>,
+  details: OperationDetails,
 ): Operation {
-  const { call, ...details } = definition;
   return {
     ...details,
     run: async (client, input) => {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- command-line input has no static type; Attio validates it
       const { data } = await call({ ...input, client } as never);
-      return data;
+      return data ?? null;
     },
   };
 }

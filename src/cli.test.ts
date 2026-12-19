@@ -8,10 +8,12 @@ import { main } from "./cli.ts";
 import { server } from "./test/server.ts";
 import { groups } from "./types/attio/commands.gen.ts";
 import {
+  deleteV2MeetingsMeetingIdCallRecordingsCallRecordingIdHandler,
   deleteV2ObjectsObjectRecordsRecordIdHandler,
   getV2FilesHandler,
   getV2SelfHandler,
   getV2TasksHandler,
+  patchV2ObjectsObjectRecordsRecordIdHandler,
   postV2ObjectsObjectRecordsQueryHandler,
   putV2ObjectsObjectRecordsHandler,
 } from "./types/attio/handlers.ts";
@@ -349,6 +351,26 @@ describe("attio-api records delete-a-record", () => {
   });
 });
 
+test("prints JSON null when deleting a call recording returns 204", async () => {
+  server.use(
+    deleteV2MeetingsMeetingIdCallRecordingsCallRecordingIdHandler(
+      () => new HttpResponse(null, { status: 204 }),
+    ),
+  );
+  const result = await run(
+    [
+      "call-recordings",
+      "delete-call-recording",
+      "--meeting-id",
+      "meeting",
+      "--call-recording-id",
+      "recording",
+    ],
+    { ATTIO_ACCESS_TOKEN: "test-token" },
+  );
+  expect(result).toEqual({ exitCode: 0, stderr: "", stdout: "null" });
+});
+
 describe("attio-api tasks list-tasks", () => {
   test.each([
     { argv: ["--is-completed"], sent: "true" },
@@ -541,6 +563,36 @@ describe("rate limiting", () => {
       error: { attio: { code: "rate_limit_exceeded" }, code: "RATE_LIMITED", status: 429 },
     });
     expect(calls).toBe(3);
+  });
+
+  test("does not repeat a PATCH after a server failure, even with Retry-After", async () => {
+    let calls = 0;
+    server.use(
+      patchV2ObjectsObjectRecordsRecordIdHandler(() => {
+        calls += 1;
+        return new HttpResponse("invalid-json", {
+          status: 503,
+          headers: { "Content-Type": "application/json", "Retry-After": "0" },
+        });
+      }),
+    );
+
+    const result = await run(
+      [
+        "records",
+        "update-a-record-append-multiselect-values",
+        "--object",
+        "people",
+        "--record-id",
+        "record",
+        "--body",
+        "{}",
+      ],
+      { ATTIO_ACCESS_TOKEN: "test-token" },
+    );
+
+    expect(calls).toBe(1);
+    expect(JSON.parse(result.stderr)).toMatchObject({ error: { code: "API_ERROR", status: 503 } });
   });
 
   test("sends a write once when the connection fails, because Attio may have processed it", async () => {

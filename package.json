@@ -47,11 +47,9 @@
     "prepublishOnly": "vp run check"
   },
   "dependencies": {
-    "gunshi": "1.0.0-rc.13",
-    "ky": "^2.2.0"
+    "gunshi": "1.0.0-rc.13"
   },
   "devDependencies": {
-    "@kubb/ast": "5.42.0",
     "@kubb/plugin-fetch": "6.10.0",
     "@kubb/plugin-msw": "6.4.6",
     "@kubb/plugin-ts": "6.0.14",
