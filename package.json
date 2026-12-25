@@ -53,19 +53,19 @@
     "@kubb/plugin-fetch": "6.10.0",
     "@kubb/plugin-ts": "6.0.14",
     "@types/node": "26.6.12",
-    "knip": "6.55.0",
+    "knip": "6.58.0",
     "kubb": "5.42.0",
-    "msw": "3.0.10",
-    "openapi-sampler": "1.7.11",
+    "msw": "3.0.13",
+    "openapi-sampler": "1.8.0",
     "publint": "0.3.25",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.30.1",
       "onFail": "download"
     }
   },
