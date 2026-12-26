@@ -50,11 +50,11 @@
     "gunshi": "1.0.0-rc.13"
   },
   "devDependencies": {
-    "@kubb/plugin-fetch": "6.10.0",
-    "@kubb/plugin-ts": "6.0.14",
+    "@kubb/plugin-fetch": "6.10.1",
+    "@kubb/plugin-ts": "6.0.15",
     "@types/node": "26.6.12",
     "knip": "6.58.0",
-    "kubb": "5.42.0",
+    "kubb": "5.43.0",
     "msw": "3.0.13",
     "openapi-sampler": "1.8.0",
     "publint": "0.3.25",
